@@ -1,0 +1,8 @@
+{
+  "usingComponents": {
+    "van-button": "/miniprogram_npm/vant-weapp/button/index",
+    "van-overlay": "/miniprogram_npm/vant-weapp/overlay/index",
+    "van-loading": "/miniprogram_npm/vant-weapp/loading/index"
+  },
+  "navigationBarTitleText": "登录"
+}

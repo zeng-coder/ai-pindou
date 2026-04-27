@@ -1,0 +1,192 @@
+page {
+  --brand: #E07A5F;
+  --brand-pale: #FDF2EF;
+  --bg: #FAF8F5;
+  --surface: #FFFFFF;
+  --text: #2D2D2D;
+  --text-sec: #8C8C8C;
+  --radius-lg: 24rpx;
+  --radius-sm: 12rpx;
+  background: var(--bg);
+  font-family: "PingFang SC", "Helvetica Neue", sans-serif;
+}
+
+.page { min-height: 100vh; }
+
+/* ===== Brand Header ===== */
+.brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 120rpx 0 80rpx;
+}
+
+.brand-icon {
+  width: 140rpx;
+  height: 140rpx;
+  border-radius: 36rpx;
+  background: var(--brand-pale);
+  border: 2rpx solid var(--brand);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 28rpx;
+  box-shadow: 0 8rpx 32rpx rgba(224, 122, 95, 0.15);
+}
+
+.brand-mark {
+  font-size: 60rpx;
+  font-weight: 700;
+  color: var(--brand);
+}
+
+.brand-name {
+  font-size: 44rpx;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 12rpx;
+}
+
+.brand-slogan {
+  font-size: 26rpx;
+  color: var(--text-sec);
+}
+
+/* ===== Login Card ===== */
+.login-card {
+  margin: 0 40rpx;
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  padding: 60rpx 48rpx 48rpx;
+  box-shadow: 0 4rpx 24rpx rgba(45, 45, 45, 0.06);
+}
+
+/* ===== WeChat Login Button ===== */
+.wechat-btn {
+  background: #07C160 !important;
+  border: none !important;
+  border-radius: 48rpx !important;
+  height: 96rpx !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  box-shadow: 0 6rpx 24rpx rgba(7, 193, 96, 0.3) !important;
+  line-height: 96rpx !important;
+}
+
+.wechat-btn::after {
+  border: none !important;
+}
+
+.wechat-btn[disabled] {
+  opacity: 0.6;
+}
+
+.wechat-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+}
+
+.wechat-icon {
+  width: 44rpx;
+  height: 44rpx;
+  flex-shrink: 0;
+}
+
+.wechat-text {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: 1rpx;
+}
+
+/* ===== Login Description ===== */
+.login-desc {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 24rpx;
+  gap: 4rpx;
+}
+
+.desc-text {
+  font-size: 22rpx;
+  color: var(--text-sec);
+}
+
+.link-text {
+  font-size: 22rpx;
+  color: var(--brand);
+}
+
+/* ===== Divider ===== */
+.divider {
+  display: flex;
+  align-items: center;
+  margin: 40rpx 0;
+  gap: 24rpx;
+}
+
+.divider-line {
+  flex: 1;
+  height: 1rpx;
+  background: #EEEEEE;
+}
+
+.divider-text {
+  font-size: 24rpx;
+  color: var(--text-sec);
+  flex-shrink: 0;
+}
+
+/* ===== Guest Button ===== */
+.guest-btn {
+  border-color: var(--brand) !important;
+  color: var(--brand) !important;
+  font-size: 30rpx !important;
+  height: 88rpx !important;
+  font-weight: 500 !important;
+}
+
+/* ===== Role Tip ===== */
+.role-tip {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 36rpx;
+  gap: 4rpx;
+}
+
+.role-tip.sub {
+  margin-top: 12rpx;
+}
+
+.role-tip-text {
+  font-size: 24rpx;
+  color: var(--text-sec);
+}
+
+.role-highlight {
+  font-size: 24rpx;
+  color: var(--brand);
+  font-weight: 600;
+  margin: 0 4rpx;
+}
+
+/* ===== Loading Overlay ===== */
+.loading-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 300rpx;
+  gap: 20rpx;
+}
+
+.loading-text {
+  font-size: 28rpx;
+  color: #666;
+}

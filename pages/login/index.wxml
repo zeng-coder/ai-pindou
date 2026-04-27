@@ -1,0 +1,61 @@
+<view class="page">
+  <!-- Brand Header -->
+  <view class="brand">
+    <view class="brand-icon">
+      <text class="brand-mark">豆</text>
+    </view>
+    <text class="brand-name">拼豆加盟 SaaS</text>
+    <text class="brand-slogan">一个账号，多重角色体验</text>
+  </view>
+
+  <!-- Login Card -->
+  <view class="login-card">
+    <!-- WeChat Login Button -->
+    <button
+      class="wechat-btn"
+      open-type="getUserInfo"
+      bindgetuserinfo="onWechatLogin"
+      disabled="{{loading}}"
+    >
+      <text class="wechat-text">微信一键登录</text>
+    </button>
+
+    <!-- Description -->
+    <view class="login-desc">
+      <text class="desc-text">登录即表示同意</text>
+      <text class="link-text">《用户协议》</text>
+      <text class="desc-text">和</text>
+      <text class="link-text">《隐私政策》</text>
+    </view>
+
+    <!-- Divider -->
+    <view class="divider">
+      <view class="divider-line"></view>
+      <text class="divider-text">或</text>
+      <view class="divider-line"></view>
+    </view>
+
+    <!-- Quick Guest Login -->
+    <van-button plain round block custom-class="guest-btn" bind:click="onQuick">
+      快速体验（游客）
+    </van-button>
+
+    <!-- Role Info -->
+    <view class="role-tip">
+      <text class="role-tip-text">登录后默认为</text>
+      <text class="role-highlight">顾客</text>
+      <text class="role-tip-text">角色</text>
+    </view>
+    <view class="role-tip sub">
+      <text class="role-tip-text">如需成为商家或员工，请联系管理员在后台设置</text>
+    </view>
+  </view>
+
+  <!-- Loading Overlay -->
+  <van-overlay show="{{loading}}" z-index="100">
+    <view class="loading-wrap">
+      <van-loading type="spinner" color="#E07A5F" size="60rpx" />
+      <text class="loading-text">{{loadingText}}</text>
+    </view>
+  </van-overlay>
+</view>

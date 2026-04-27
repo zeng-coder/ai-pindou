@@ -1,0 +1,45 @@
+<view class="page">
+  <view class="task-list">
+    <view
+      wx:for="{{tasks}}"
+      wx:key="id"
+      class="task-card {{item.priority === 'high' ? 'priority-high' : ''}}"
+    >
+      <view class="task-head">
+        <view class="task-meta">
+          <text class="task-id">任务 {{item.id}}</text>
+          <van-tag wx:if="{{item.priority === 'high'}}" type="danger" size="small" round>紧急</van-tag>
+          <van-tag wx:else type="default" size="small" round>普通</van-tag>
+        </view>
+        <van-tag type="{{item.status === 'pending' ? 'warning' : 'success'}}" size="small" round>
+          {{item.status === 'pending' ? '待接单' : '进行中'}}
+        </van-tag>
+      </view>
+
+      <text class="task-desc">{{item.desc}}</text>
+
+      <view class="task-foot">
+        <view class="foot-left">
+          <van-tag type="default" size="small" round>{{item.orderId}}</van-tag>
+          <van-tag type="default" size="small" round>截止 {{item.deadline}}</van-tag>
+        </view>
+        <view class="foot-right">
+          <text class="reward">+{{item.reward}}元</text>
+          <van-button
+            wx:if="{{item.status === 'pending' && role !== 'customer'}}"
+            type="primary"
+            size="small"
+            round
+            custom-class="accept-btn"
+            data-id="{{item.id}}"
+            bind:click="onAccept"
+          >接单</van-button>
+        </view>
+      </view>
+    </view>
+
+    <view class="empty-state" wx:if="{{tasks.length === 0}}">
+      <text class="empty-text">暂无任务</text>
+    </view>
+  </view>
+</view>

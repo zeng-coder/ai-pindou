@@ -1,0 +1,28 @@
+<view class="page">
+  <view class="pattern-display">
+    <view class="pattern-thumb">
+      <text class="pattern-mark">图</text>
+    </view>
+    <text class="pattern-label">拼豆图案预览</text>
+  </view>
+
+  <view class="info-card">
+    <view class="info-row">
+      <text class="info-k">图案尺寸</text>
+      <text class="info-v">{{pattern.size}} 格</text>
+    </view>
+    <view class="info-row">
+      <text class="info-k">颜色数量</text>
+      <text class="info-v">约 {{pattern.colors}} 色</text>
+    </view>
+    <view class="info-row">
+      <text class="info-k">预计时长</text>
+      <text class="info-v">{{pattern.time}}</text>
+    </view>
+  </view>
+
+  <view class="actions">
+    <van-button type="default" round block custom-class="btn-save" bind:click="onSave">保存图片</van-button>
+    <van-button type="primary" round block custom-class="btn-order" bind:click="onOrder">立即下单</van-button>
+  </view>
+</view>

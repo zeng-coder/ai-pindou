@@ -1,0 +1,41 @@
+<view class="page">
+  <view class="section">
+    <text class="section-title">选择输入方式</text>
+    <van-radio-group value="{{inputType}}" bind:change="onInputTypeChange" direction="horizontal">
+      <van-radio name="image" custom-class="type-radio" checked-color="#E07A5F">上传图片</van-radio>
+      <van-radio name="keywords" custom-class="type-radio" checked-color="#E07A5F">关键词生成</van-radio>
+    </van-radio-group>
+  </view>
+
+  <view class="section" wx:if="{{inputType === 'image'}}">
+    <text class="section-title">上传参考图片</text>
+    <view class="upload-area" bindtap="onImageUpload">
+      <image wx:if="{{imageUrl}}" src="{{imageUrl}}" mode="aspectFill" class="preview" />
+      <view wx:else class="upload-placeholder">
+        <text class="upload-mark">+</text>
+        <text class="upload-tip">点击上传图片</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="section" wx:if="{{inputType === 'keywords'}}">
+    <text class="section-title">输入关键词</text>
+    <van-field
+      placeholder="例如：可爱猫咪、卡通人物、风景插画"
+      bind:change="onKeywordsInput"
+      value="{{keywords}}"
+      custom-class="kw-field"
+    />
+  </view>
+
+  <view class="btn-wrap">
+    <van-button
+      type="primary"
+      round
+      block
+      loading="{{loading}}"
+      custom-class="gen-btn"
+      bind:click="onGenerate"
+    >{{loading ? '生成中…' : '开始生成'}}</van-button>
+  </view>
+</view>

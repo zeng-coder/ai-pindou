@@ -1,0 +1,25 @@
+<view class="page">
+  <!-- Profile Header -->
+  <view class="profile-header">
+    <view class="avatar-ring">
+      <text class="avatar-letter">{{userInfo ? (userInfo.nickname ? userInfo.nickname.charAt(0) : '?') : '?'}}</text>
+    </view>
+    <view class="profile-info">
+      <text class="profile-name">{{userInfo ? userInfo.nickname : '未登录'}}</text>
+      <text class="profile-role" wx:if="{{role}}">{{role === 'owner' ? '老板' : role === 'staff' ? '员工' : '顾客'}}</text>
+      <van-button wx:if="{{!userInfo}}" type="primary" round size="small" custom-class="login-btn" bind:click="onLogin">立即登录</van-button>
+    </view>
+  </view>
+
+  <!-- Menu -->
+  <view class="menu-wrap">
+    <van-cell-group border="{{false}}" inset>
+      <van-cell title="联系客服" is-link bind:click="onContact" title-class="cell-title" />
+      <van-cell title="退出登录" wx:if="{{userInfo}}" bind:click="onLogout" title-class="cell-title cell-danger" />
+    </van-cell-group>
+  </view>
+
+  <view class="app-info">
+    <text>拼豆 SaaS v1.0.0</text>
+  </view>
+</view>

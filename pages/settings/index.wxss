@@ -1,0 +1,12 @@
+page {
+  --brand: #E07A5F;
+  --bg: #FAF8F5;
+  background: var(--bg);
+  font-family: "PingFang SC", "Helvetica Neue", sans-serif;
+}
+
+.page { min-height: 100vh; }
+.section { padding: 32rpx 0; }
+.inline-input { text-align: right; font-size: 28rpx; min-width: 300rpx; }
+.btn-wrap { padding: 0 40rpx; }
+.save-btn { background: var(--brand) !important; border-color: var(--brand) !important; height: 88rpx !important; line-height: 88rpx !important; font-size: 30rpx !important; font-weight: 600 !important; box-shadow: 0 6rpx 24rpx rgba(224, 122, 95, 0.3) !important; }

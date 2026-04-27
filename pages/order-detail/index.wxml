@@ -1,0 +1,33 @@
+<view class="page" wx:if="{{order}}">
+  <!-- Status Banner -->
+  <view class="status-banner status-{{order.status}}">
+    <van-tag type="{{order.status === 'completed' ? 'success' : order.status === 'processing' ? 'primary' : 'warning'}}" size="large" round>{{order.statusText}}</van-tag>
+    <text class="status-time">下单时间：{{order.time}}</text>
+  </view>
+
+  <!-- Order Info -->
+  <view class="card">
+    <text class="card-title">订单信息</text>
+    <view class="row"><text class="row-k">订单编号</text><text class="row-v">{{order.id}}</text></view>
+    <view class="row"><text class="row-k">下单时间</text><text class="row-v">{{order.time}}</text></view>
+    <view class="row"><text class="row-k">订单金额</text><text class="row-v price">¥{{order.price}}</text></view>
+  </view>
+
+  <!-- Items -->
+  <view class="card">
+    <text class="card-title">商品明细</text>
+    <view wx:for="{{order.items}}" wx:key="index" class="item-row">
+      <text class="item-name">{{item.name}}</text>
+      <text class="item-meta">{{item.size}} × {{item.qty}}</text>
+      <text class="item-price">{{item.price}}</text>
+    </view>
+  </view>
+
+  <!-- Contact -->
+  <view class="card">
+    <text class="card-title">收货信息</text>
+    <view class="row"><text class="row-k">联系人</text><text class="row-v">{{order.contact}}</text></view>
+    <view class="row"><text class="row-k">地址</text><text class="row-v">{{order.address}}</text></view>
+    <van-button type="default" round block custom-class="contact-btn" bind:click="onContact">联系客服</van-button>
+  </view>
+</view>

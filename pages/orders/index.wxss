@@ -1,0 +1,97 @@
+page {
+  --brand: #E07A5F;
+  --brand-pale: #FDF2EF;
+  --bg: #FAF8F5;
+  --surface: #FFFFFF;
+  --text: #2D2D2D;
+  --text-sec: #8C8C8C;
+  background: var(--bg);
+  font-family: "PingFang SC", "Helvetica Neue", sans-serif;
+}
+
+.page { min-height: 100vh; }
+
+.order-list {
+  padding: 32rpx 40rpx 40rpx;
+}
+
+.order-card {
+  background: var(--surface);
+  border-radius: var(--radius-md);
+  padding: 32rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 16rpx rgba(45, 45, 45, 0.05);
+}
+
+.order-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24rpx;
+}
+
+.order-id {
+  font-size: 24rpx;
+  color: var(--text-sec);
+}
+
+.order-body {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.order-thumb {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: var(--radius-sm);
+  background: var(--brand-pale);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.thumb-letter {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: var(--brand);
+}
+
+.order-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.order-name {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.order-time {
+  font-size: 22rpx;
+  color: var(--text-sec);
+}
+
+.order-price {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: var(--brand);
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16rpx;
+  padding: 120rpx 0;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: var(--text-sec);
+}
+

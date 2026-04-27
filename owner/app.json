@@ -1,0 +1,17 @@
+{
+  "pages": [
+    "pages/owner-index/index"
+  ],
+  "usingComponents": {
+    "van-cell": "/miniprogram_npm/vant-weapp/cell/index",
+    "van-cell-group": "/miniprogram_npm/vant-weapp/cell-group/index",
+    "van-tag": "/miniprogram_npm/vant-weapp/tag/index",
+    "van-icon": "/miniprogram_npm/vant-weapp/icon/index"
+  },
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#FAF8F5",
+    "navigationBarTitleText": "拼豆商家端",
+    "navigationBarTextStyle": "black"
+  }
+}

@@ -1,0 +1,84 @@
+page {
+  --brand: #E07A5F;
+  --brand-pale: #FDF2EF;
+  --bg: #FAF8F5;
+  --surface: #FFFFFF;
+  --text: #2D2D2D;
+  --text-sec: #8C8C8C;
+  background: var(--bg);
+  font-family: "PingFang SC", "Helvetica Neue", sans-serif;
+}
+
+.page { min-height: 100vh; padding: 32rpx 40rpx; }
+
+/* KPI */
+.kpi-row {
+  display: flex;
+  gap: 16rpx;
+  margin-bottom: 32rpx;
+}
+
+.kpi-card {
+  flex: 1;
+  background: var(--surface);
+  border-radius: var(--radius-md);
+  padding: 28rpx 20rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+  box-shadow: 0 2rpx 16rpx rgba(45, 45, 45, 0.05);
+}
+
+.kpi-revenue { background: linear-gradient(135deg, #E07A5F, #F2A68D); }
+.kpi-revenue .kpi-n, .kpi-revenue .kpi-l { color: #fff; }
+
+.kpi-n { font-size: 40rpx; font-weight: 700; color: var(--brand); }
+.kpi-l { font-size: 22rpx; color: var(--text-sec); }
+
+/* Card */
+.card {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  padding: 32rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 2rpx 16rpx rgba(45, 45, 45, 0.05);
+}
+
+.card-title { font-size: 30rpx; font-weight: 600; color: var(--text); display: block; margin-bottom: 28rpx; }
+
+/* Chart */
+.chart {
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+  height: 200rpx;
+}
+
+.bar-col { display: flex; flex-direction: column; align-items: center; gap: 10rpx; }
+
+.bar-wrap { height: 200rpx; display: flex; align-items: flex-end; }
+
+.bar {
+  width: 36rpx;
+  background: linear-gradient(180deg, #E07A5F, #F2A68D);
+  border-radius: 8rpx 8rpx 0 0;
+  min-height: 20rpx;
+  transition: height 0.4s;
+}
+
+.bar-label { font-size: 20rpx; color: var(--text-sec); }
+
+/* Breakdown */
+.breakdown {}
+
+.break-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid #F0EBE7;
+}
+
+.break-item:last-child { border-bottom: none; }
+.break-k { font-size: 28rpx; color: var(--text-sec); }
+.break-v { font-size: 30rpx; font-weight: 700; color: var(--text); }

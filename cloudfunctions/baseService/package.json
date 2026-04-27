@@ -1,0 +1,9 @@
+{
+  "name": "baseService",
+  "version": "1.0.0",
+  "description": "云函数基础服务 - 租户隔离与权限校验",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "aiService",
+  "version": "1.0.0",
+  "description": "AI 服务云函数 - generatePattern 接口",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

@@ -1,0 +1,71 @@
+page {
+  --brand: #E07A5F;
+  --brand-pale: #FDF2EF;
+  --bg: #FAF8F5;
+  --surface: #FFFFFF;
+  --text: #2D2D2D;
+  --text-sec: #8C8C8C;
+  background: var(--bg);
+  font-family: "PingFang SC", "Helvetica Neue", sans-serif;
+}
+
+.page { min-height: 100vh; }
+
+.section {
+  margin: 32rpx 40rpx 0;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--text);
+  display: block;
+  margin-bottom: 20rpx;
+}
+
+.type-radio { margin-right: 40rpx; }
+
+.upload-area {
+  border: 2rpx dashed var(--brand);
+  border-radius: var(--radius-md);
+  min-height: 320rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--brand-pale);
+}
+
+.preview { width: 100%; height: 400rpx; }
+
+.upload-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.upload-mark {
+  font-size: 80rpx;
+  color: var(--brand);
+  line-height: 1;
+}
+
+.upload-tip { font-size: 26rpx; color: var(--text-sec); }
+
+.kw-field {
+  background: var(--surface) !important;
+  border-radius: var(--radius-sm) !important;
+}
+
+.btn-wrap { padding: 48rpx 40rpx 0; }
+
+.gen-btn {
+  background: var(--brand) !important;
+  border-color: var(--brand) !important;
+  height: 96rpx !important;
+  line-height: 96rpx !important;
+  font-size: 32rpx !important;
+  font-weight: 600 !important;
+  box-shadow: 0 8rpx 32rpx rgba(224, 122, 95, 0.3) !important;
+}

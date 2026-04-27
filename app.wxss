@@ -1,0 +1,42 @@
+/* ===== Global Reset & Tokens ===== */
+page {
+  --brand: #E07A5F;
+  --brand-light: #F2A68D;
+  --brand-pale: #FDF2EF;
+  --bg: #FAF8F5;
+  --surface: #FFFFFF;
+  --text-primary: #2D2D2D;
+  --text-secondary: #8C8C8C;
+  --border: #F0EBE7;
+  --success: #81B29A;
+  --radius-sm: 12rpx;
+  --radius-md: 20rpx;
+  --radius-lg: 28rpx;
+  --shadow-sm: 0 2rpx 16rpx rgba(45, 45, 45, 0.05);
+  --shadow-md: 0 8rpx 32rpx rgba(45, 45, 45, 0.08);
+  background: var(--bg);
+  font-family: "PingFang SC", "Helvetica Neue", Helvetica, sans-serif;
+  font-size: 28rpx;
+  color: var(--text-primary);
+}
+
+page { min-height: 100vh; }
+
+/* ===== Global Reset ===== */
+button { margin: 0; padding: 0; border: none; background: none; line-height: inherit; }
+button::after { border: none; }
+view, text { box-sizing: border-box; }
+
+/* ===== Typography ===== */
+.h1 { font-size: 48rpx; font-weight: 700; color: var(--text-primary); }
+.h2 { font-size: 36rpx; font-weight: 600; color: var(--text-primary); }
+.h3 { font-size: 30rpx; font-weight: 600; color: var(--text-primary); }
+.body { font-size: 28rpx; color: var(--text-primary); }
+.caption { font-size: 24rpx; color: var(--text-secondary); }
+.label { font-size: 22rpx; color: var(--text-secondary); }
+
+/* ===== Brand Button Override ===== */
+.van-button--round { border-radius: var(--radius-md) !important; }
+
+/* ===== Safe Area ===== */
+.safe-bottom { padding-bottom: calc(env(safe-area-inset-bottom) + 20rpx); }

@@ -1,0 +1,45 @@
+<view class="container">
+  <!-- Header -->
+  <view class="header">
+    <view class="avatar-wrap">
+      <view class="avatar">
+        <image wx:if="{{userInfo.avatarUrl}}" class="avatar-img" src="{{userInfo.avatarUrl}}" mode="aspectFill" />
+        <text wx:else class="avatar-text">店</text>
+      </view>
+    </view>
+    <view class="user-meta">
+      <text class="nickname">{{userInfo.nickName}}</text>
+      <van-tag type="warning" size="medium">老板</van-tag>
+    </view>
+    <view class="logout-btn" bind:tap="onLogout">
+      <van-icon name="setting-o" size="32rpx" color="#fff" />
+      <text class="logout-text">退出</text>
+    </view>
+  </view>
+
+  <!-- Stats Grid -->
+  <view class="stats-grid">
+    <view class="stat-card">
+      <text class="stat-value">{{stats.todayOrders}}</text>
+      <text class="stat-label">今日订单</text>
+    </view>
+    <view class="stat-card">
+      <text class="stat-value">¥{{stats.todayRevenue}}</text>
+      <text class="stat-label">今日营收</text>
+    </view>
+    <view class="stat-card">
+      <text class="stat-value">{{stats.pendingTasks}}</text>
+      <text class="stat-label">待处理任务</text>
+    </view>
+  </view>
+
+  <!-- Menu -->
+  <view class="menu-list">
+    <van-cell-group inset>
+      <van-cell title="我的订单" is-link url="/pages/orders/index" />
+      <van-cell title="员工管理" is-link url="/pages/staff/index" />
+      <van-cell title="数据统计" is-link url="/pages/stats/index" />
+      <van-cell title="门店设置" is-link url="/pages/settings/index" />
+    </van-cell-group>
+  </view>
+</view>

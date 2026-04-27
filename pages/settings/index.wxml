@@ -1,0 +1,18 @@
+<view class="page">
+  <view class="section">
+    <van-cell-group title="店铺信息" inset>
+      <van-cell title="店铺名称">
+        <input slot="right-icon" class="inline-input" value="{{shop.name}}" bindinput="onNameInput" placeholder="请输入店铺名称" />
+      </van-cell>
+      <van-cell title="联系电话">
+        <input slot="right-icon" class="inline-input" type="number" value="{{shop.phone}}" bindinput="onPhoneInput" placeholder="请输入联系电话" />
+      </van-cell>
+      <van-cell title="店铺地址">
+        <input slot="right-icon" class="inline-input" value="{{shop.address}}" bindinput="onAddressInput" placeholder="请输入店铺地址" />
+      </van-cell>
+    </van-cell-group>
+  </view>
+  <view class="btn-wrap">
+    <van-button type="primary" round block custom-class="save-btn" bind:click="onSave">保存设置</van-button>
+  </view>
+</view>

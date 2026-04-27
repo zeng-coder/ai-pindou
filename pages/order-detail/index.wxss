@@ -1,0 +1,50 @@
+page {
+  --brand: #E07A5F;
+  --brand-pale: #FDF2EF;
+  --bg: #FAF8F5;
+  --surface: #FFFFFF;
+  --text: #2D2D2D;
+  --text-sec: #8C8C8C;
+  background: var(--bg);
+  font-family: "PingFang SC", "Helvetica Neue", sans-serif;
+}
+
+.page { min-height: 100vh; padding: 0 0 40rpx; }
+
+.status-banner {
+  padding: 40rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.status-processing { background: linear-gradient(135deg, #EFF6FF, #DBEAFE); }
+.status-pending    { background: linear-gradient(135deg, #FFFBEB, #FEF3C7); }
+.status-completed  { background: linear-gradient(135deg, #F0FDF4, #DCFCE7); }
+
+.status-time { font-size: 24rpx; color: var(--text-sec); }
+
+.card {
+  margin: 0 40rpx 24rpx;
+  background: var(--surface);
+  border-radius: var(--radius-md);
+  padding: 32rpx;
+  box-shadow: 0 2rpx 16rpx rgba(45, 45, 45, 0.05);
+}
+
+.card-title { font-size: 30rpx; font-weight: 600; color: var(--text); display: block; margin-bottom: 24rpx; }
+
+.row { display: flex; justify-content: space-between; padding: 16rpx 0; border-bottom: 1rpx solid #F0EBE7; }
+.row:last-child { border-bottom: none; }
+.row-k { font-size: 28rpx; color: var(--text-sec); }
+.row-v { font-size: 28rpx; color: var(--text); font-weight: 500; }
+.row-v.price { color: var(--brand); font-weight: 700; }
+
+.item-row { display: flex; align-items: center; padding: 16rpx 0; border-bottom: 1rpx solid #F0EBE7; }
+.item-row:last-child { border-bottom: none; }
+.item-name { flex: 1; font-size: 28rpx; color: var(--text); }
+.item-meta { font-size: 24rpx; color: var(--text-sec); margin: 0 16rpx; }
+.item-price { font-size: 28rpx; color: var(--brand); font-weight: 700; }
+
+.contact-btn { margin-top: 24rpx !important; border-color: #F0EBE7 !important; color: var(--text) !important; font-size: 28rpx !important; }

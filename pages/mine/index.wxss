@@ -1,0 +1,92 @@
+page {
+  --brand: #E07A5F;
+  --brand-pale: #FDF2EF;
+  --bg: #FAF8F5;
+  --surface: #FFFFFF;
+  --text: #2D2D2D;
+  --text-sec: #8C8C8C;
+  --border: #F0EBE7;
+  background: var(--bg);
+  font-family: "PingFang SC", "Helvetica Neue", sans-serif;
+}
+
+.page { min-height: 100vh; }
+
+/* ===== Profile ===== */
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 32rpx;
+  padding: 80rpx 48rpx 60rpx;
+  background: var(--surface);
+  border-bottom: 1rpx solid var(--border);
+}
+
+.avatar-ring {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  background: var(--brand-pale);
+  border: 4rpx solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.avatar-letter {
+  font-size: 48rpx;
+  font-weight: 700;
+  color: var(--brand);
+}
+
+.profile-info {
+  display: flex;
+  flex-direction: column;
+  gap: 10rpx;
+}
+
+.profile-name {
+  font-size: 38rpx;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.profile-role {
+  font-size: 22rpx;
+  color: var(--brand);
+  background: var(--brand-pale);
+  padding: 4rpx 18rpx;
+  border-radius: 20rpx;
+  align-self: flex-start;
+}
+
+.login-btn {
+  margin-top: 4rpx;
+}
+
+/* ===== Menu ===== */
+.menu-wrap {
+  margin-top: 24rpx;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin-left: 32rpx;
+  margin-right: 32rpx;
+}
+
+.cell-title {
+  font-size: 30rpx !important;
+  color: var(--text) !important;
+}
+
+.cell-danger {
+  color: #E07A5F !important;
+}
+
+/* ===== App Info ===== */
+.app-info {
+  text-align: center;
+  margin-top: 80rpx;
+  font-size: 22rpx;
+  color: var(--text-sec);
+}

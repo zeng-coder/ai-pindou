@@ -1,0 +1,40 @@
+<view class="page">
+  <!-- KPI Cards -->
+  <view class="kpi-row">
+    <view class="kpi-card">
+      <text class="kpi-n">{{stats.today}}</text>
+      <text class="kpi-l">今日订单</text>
+    </view>
+    <view class="kpi-card">
+      <text class="kpi-n">{{stats.month}}</text>
+      <text class="kpi-l">本月订单</text>
+    </view>
+    <view class="kpi-card kpi-revenue">
+      <text class="kpi-n">¥{{stats.revenue}}</text>
+      <text class="kpi-l">本月营收</text>
+    </view>
+  </view>
+
+  <!-- Chart -->
+  <view class="card">
+    <text class="card-title">本周订单趋势</text>
+    <view class="chart">
+      <view wx:for="{{week}}" wx:key="day" class="bar-col">
+        <view class="bar-wrap">
+          <view class="bar" style="height: {{item.orders * 3}}rpx;"></view>
+        </view>
+        <text class="bar-label">{{item.day}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Breakdown -->
+  <view class="card">
+    <text class="card-title">订单状态分布</text>
+    <view class="breakdown">
+      <view class="break-item"><text class="break-k">已完成</text><text class="break-v">{{stats.done}}</text></view>
+      <view class="break-item"><text class="break-k">制作中</text><text class="break-v">{{stats.doing}}</text></view>
+      <view class="break-item"><text class="break-k">员工数</text><text class="break-v">{{stats.staff}}</text></view>
+    </view>
+  </view>
+</view>
