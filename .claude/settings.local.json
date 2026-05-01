@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx skills *)",
+      "Bash(npm list *)",
+      "Bash(tcb fn *)",
+      "Bash(tcb db *)",
+      "Bash(tcb env *)",
+      "Bash(tcb --help)",
+      "Bash(tcb permission *)",
+      "Bash(tcb hosting *)",
+      "Bash(curl -s -H \"Cache-Control: no-cache\" \"https://cloud1-d1gjep4vzdcd45ab9-1344205814.tcloudbaseapp.com\")",
+      "Bash(git remote *)",
+      "Bash(git add *)"
+    ]
+  }
+}

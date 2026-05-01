@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>莫愁拼豆 - 管理后台</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: "PingFang SC", "Helvetica Neue", -apple-system, sans-serif;
+      background: #f5f6fa;
+      color: #2d3436;
+    }
+
+    /* ===== Login ===== */
+    .login-container {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #E07A5F 0%, #F2A68D 100%);
+    }
+
+    .login-box {
+      background: #fff;
+      border-radius: 24px;
+      padding: 48px 40px;
+      width: 400px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+    }
+
+    .login-logo { text-align: center; margin-bottom: 40px; }
+
+    .login-logo .brand {
+      width: 80px; height: 80px;
+      background: linear-gradient(135deg, #FDF2EF, #FDF2EF);
+      border: 2px solid #E07A5F;
+      border-radius: 20px;
+      display: flex;
+      align-items: center; justify-content: center;
+      margin: 0 auto 16px;
+      font-size: 36px; font-weight: 700; color: #E07A5F;
+    }
+
+    .login-logo h1 { font-size: 28px; color: #2d3436; margin-bottom: 8px; }
+    .login-logo p { color: #8c8c8c; font-size: 14px; }
+
+    .form-group { margin-bottom: 20px; }
+    .form-group label { display: block; font-size: 14px; color: #636e72; margin-bottom: 8px; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1px solid #dfe6e9;
+      border-radius: 12px;
+      font-size: 15px;
+      transition: all 0.3s;
+      font-family: inherit;
+    }
+    .form-group textarea { resize: vertical; min-height: 80px; }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      outline: none;
+      border-color: #E07A5F;
+      box-shadow: 0 0 0 3px rgba(224, 122, 95, 0.1);
+    }
+
+    .login-btn {
+      width: 100%; padding: 16px;
+      background: linear-gradient(135deg, #E07A5F 0%, #F2A68D 100%);
+      color: #fff; border: none; border-radius: 12px;
+      font-size: 18px; font-weight: 600;
+      cursor: pointer; transition: all 0.3s; margin-top: 10px;
+    }
+    .login-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(224,122,95,0.3); }
+    .login-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+    .login-tip { text-align: center; margin-top: 24px; font-size: 13px; color: #b2bec3; }
+    .login-error { background: #fff5f5; color: #e74c3c; padding: 12px 16px; border-radius: 8px; margin-bottom: 20px; font-size: 14px; display: none; }
+
+    /* ===== Layout ===== */
+    .app-layout { display: none; min-height: 100vh; }
+    .app-layout.show { display: flex; }
+
+    /* Sidebar */
+    .sidebar {
+      width: 240px; min-width: 240px;
+      background: #1a1a2e;
+      color: #fff;
+      display: flex; flex-direction: column;
+      position: sticky; top: 0; height: 100vh;
+      z-index: 100;
+    }
+    .sidebar-brand {
+      padding: 28px 24px;
+      display: flex; align-items: center; gap: 14px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .sidebar-brand .sb-logo {
+      width: 44px; height: 44px;
+      background: linear-gradient(135deg, #E07A5F, #F2A68D);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; font-weight: 700;
+    }
+    .sidebar-brand .sb-title { font-size: 18px; font-weight: 600; }
+    .sidebar-brand .sb-sub { font-size: 12px; color: rgba(255,255,255,0.5); }
+
+    .sidebar-nav { flex: 1; padding: 16px 0; overflow-y: auto; }
+    .sidebar-nav .nav-section { padding: 16px 24px 8px; font-size: 11px; color: rgba(255,255,255,0.35); text-transform: uppercase; letter-spacing: 1px; }
+
+    .nav-item {
+      display: flex; align-items: center; gap: 12px;
+      padding: 14px 24px;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-size: 15px;
+      color: rgba(255,255,255,0.65);
+      border-left: 3px solid transparent;
+    }
+    .nav-item:hover { background: rgba(255,255,255,0.05); color: #fff; }
+    .nav-item.active {
+      background: rgba(224,122,95,0.15);
+      color: #E07A5F;
+      border-left-color: #E07A5F;
+      font-weight: 600;
+    }
+    .nav-icon { font-size: 18px; width: 24px; text-align: center; }
+
+    .sidebar-footer {
+      padding: 20px 24px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      display: flex; align-items: center; gap: 12px;
+    }
+    .sidebar-footer .sf-avatar {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: #E07A5F;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px; font-weight: 600;
+    }
+    .sidebar-footer .sf-name { font-size: 14px; flex: 1; }
+    .sidebar-footer .sf-logout {
+      font-size: 12px; color: rgba(255,255,255,0.4);
+      cursor: pointer; padding: 4px 8px; border-radius: 4px;
+    }
+    .sidebar-footer .sf-logout:hover { color: #ff7675; background: rgba(255,255,255,0.05); }
+
+    /* Main Content */
+    .main-content { flex: 1; overflow-y: auto; }
+    .page-header {
+      background: #fff;
+      padding: 20px 40px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      display: flex; align-items: center; justify-content: space-between;
+      position: sticky; top: 0; z-index: 50;
+    }
+    .page-header h2 { font-size: 22px; font-weight: 600; }
+
+    .content-area { padding: 32px 40px; max-width: 1400px; }
+    .section { display: none; }
+    .section.active { display: block; }
+
+    /* ===== Stats Grid ===== */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 20px;
+      margin-bottom: 32px;
+    }
+    .stat-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      transition: transform 0.2s;
+    }
+    .stat-card:hover { transform: translateY(-2px); }
+    .stat-card .sc-icon {
+      width: 48px; height: 48px;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px; margin-bottom: 16px;
+    }
+    .stat-card .sc-value { font-size: 30px; font-weight: 700; color: #2d3436; margin-bottom: 4px; }
+    .stat-card .sc-label { font-size: 14px; color: #8c8c8c; }
+
+    /* ===== Cards & Tables ===== */
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      margin-bottom: 24px;
+      overflow: hidden;
+    }
+    .card-header {
+      padding: 20px 24px;
+      border-bottom: 1px solid #f0f0f0;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .card-title { font-size: 18px; font-weight: 600; }
+
+    .card-body { padding: 0; }
+    .card-body-padded { padding: 24px; }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex; align-items: center; gap: 12px;
+      padding: 16px 24px;
+      border-bottom: 1px solid #f0f0f0;
+      flex-wrap: wrap;
+    }
+    .toolbar select, .toolbar input {
+      padding: 10px 14px;
+      border: 1px solid #dfe6e9;
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+    .toolbar input { width: 220px; }
+    .toolbar select:focus, .toolbar input:focus {
+      outline: none; border-color: #E07A5F;
+    }
+
+    /* Buttons */
+    .btn {
+      padding: 10px 20px;
+      border: none; border-radius: 8px;
+      font-size: 14px; font-weight: 500;
+      cursor: pointer; transition: all 0.2s;
+      font-family: inherit;
+    }
+    .btn-primary {
+      background: #E07A5F; color: #fff;
+    }
+    .btn-primary:hover { background: #d35400; }
+    .btn-outline {
+      background: #fff; color: #E07A5F;
+      border: 1px solid #E07A5F;
+    }
+    .btn-outline:hover { background: #FDF2EF; }
+    .btn-ghost {
+      background: #f5f6fa; color: #636e72;
+    }
+    .btn-ghost:hover { background: #dfe6e9; }
+    .btn-sm { padding: 6px 14px; font-size: 13px; }
+    .btn-danger { background: #ff7675; color: #fff; }
+    .btn-danger:hover { background: #e74c3c; }
+    .btn-success { background: #00b894; color: #fff; }
+    .btn-success:hover { background: #00a381; }
+
+    /* Tables */
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 14px 20px; text-align: left; border-bottom: 1px solid #f0f0f0; font-size: 14px; }
+    th { background: #f8f9fa; font-weight: 600; color: #636e72; white-space: nowrap; }
+    tr:hover { background: #f8f9fa; }
+
+    .tag {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px; font-weight: 500;
+    }
+    .tag-success { background: #d4edda; color: #155724; }
+    .tag-warning { background: #fff3cd; color: #856404; }
+    .tag-danger { background: #f8d7da; color: #721c24; }
+    .tag-info { background: #d1ecf1; color: #0c5460; }
+    .tag-default { background: #e2e3e5; color: #383d41; }
+
+    .role-admin { background: #e8f4f8; color: #0984e3; }
+    .role-owner { background: #ffeaa7; color: #d63031; }
+    .role-staff { background: #dfe6e9; color: #00b894; }
+    .role-customer { background: #f0f0f0; color: #636e72; }
+
+    .action-btn {
+      padding: 6px 14px; border: none; border-radius: 6px;
+      font-size: 13px; cursor: pointer; transition: all 0.2s;
+      margin-right: 6px; font-family: inherit;
+    }
+    .action-edit { background: #e8f4f8; color: #0984e3; }
+    .action-edit:hover { background: #74b9ff; color: #fff; }
+    .action-delete { background: #ffeaa7; color: #d63031; }
+    .action-delete:hover { background: #ff7675; color: #fff; }
+    .action-view { background: #d4edda; color: #155724; }
+    .action-view:hover { background: #00b894; color: #fff; }
+
+    /* Loading & Empty */
+    .loading { text-align: center; padding: 60px; color: #8c8c8c; }
+    .empty { text-align: center; padding: 60px; color: #8c8c8c; }
+    .empty-icon { font-size: 64px; margin-bottom: 16px; }
+
+    /* Revenue Summary */
+    .revenue-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .revenue-card {
+      background: linear-gradient(135deg, #E07A5F, #F2A68D);
+      color: #fff;
+      border-radius: 16px;
+      padding: 24px;
+    }
+    .revenue-card.rc-alt { background: linear-gradient(135deg, #A18CD1, #7EC8E3); }
+    .revenue-card.rc-dark { background: linear-gradient(135deg, #2d3436, #636e72); }
+    .revenue-card .rc-value { font-size: 32px; font-weight: 700; margin-bottom: 4px; }
+    .revenue-card .rc-label { font-size: 14px; opacity: 0.85; }
+
+    /* ===== Modal ===== */
+    .modal-overlay {
+      position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.5);
+      display: none; align-items: center; justify-content: center;
+      z-index: 1000;
+    }
+    .modal-overlay.show { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 16px;
+      padding: 32px;
+      width: 560px;
+      max-width: 92vw;
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+    .modal.modal-lg { width: 720px; }
+    .modal-title {
+      font-size: 20px; font-weight: 600; margin-bottom: 24px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .modal-close {
+      font-size: 28px; color: #8c8c8c; cursor: pointer;
+      background: none; border: none; line-height: 1;
+    }
+    .modal-close:hover { color: #2d3436; }
+    .modal-footer {
+      display: flex; justify-content: flex-end; gap: 12px;
+      margin-top: 24px; padding-top: 20px; border-top: 1px solid #f0f0f0;
+    }
+
+    /* ===== Misc ===== */
+    .text-muted { color: #8c8c8c; font-size: 13px; }
+    .text-success { color: #00b894; }
+    .text-danger { color: #e74c3c; }
+    .text-brand { color: #E07A5F; }
+    .mb-16 { margin-bottom: 16px; }
+    .mb-24 { margin-bottom: 24px; }
+    .flex-between { display: flex; align-items: center; justify-content: space-between; }
+    .flex-gap { display: flex; gap: 8px; align-items: center; }
+    .truncate { max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: inline-block; }
+
+    .store-detail-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    .detail-section { margin-bottom: 24px; }
+    .detail-section h4 { font-size: 15px; color: #636e72; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 2px solid #E07A5F; display: inline-block; }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 1024px) {
+      .sidebar { width: 200px; min-width: 200px; }
+      .content-area { padding: 20px; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .revenue-cards { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .sidebar { display: none; }
+      .content-area { padding: 16px; }
+      .stats-grid { grid-template-columns: 1fr; }
+      .store-detail-grid { grid-template-columns: 1fr; }
+      table { font-size: 12px; }
+      th, td { padding: 10px 12px; }
+    }
+
+    .toast {
+      position: fixed; top: 20px; right: 20px;
+      padding: 14px 24px;
+      border-radius: 8px;
+      color: #fff; font-size: 14px;
+      z-index: 2000;
+      animation: slideIn 0.3s ease;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    }
+    .toast-success { background: #00b894; }
+    .toast-error { background: #e74c3c; }
+
+    @keyframes slideIn {
+      from { transform: translateX(100px); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    .spinner {
+      width: 40px; height: 40px;
+      border: 3px solid #f0f0f0;
+      border-top-color: #E07A5F;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto 16px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+  <!-- Login Page -->
+  <div class="login-container" id="loginPage">
+    <div class="login-box">
+      <div class="login-logo">
+        <div class="brand">豆</div>
+        <h1>莫愁拼豆</h1>
+        <p>管理后台</p>
+      </div>
+      <div class="login-error" id="loginError"></div>
+      <form onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label>管理员账号</label>
+          <input type="text" id="account" placeholder="请输入管理员账号" value="mochou" required>
+        </div>
+        <div class="form-group">
+          <label>管理员密码</label>
+          <input type="password" id="password" placeholder="请输入管理员密码" value="200052800" required>
+        </div>
+        <button type="submit" class="login-btn" id="loginBtn">登录</button>
+      </form>
+      <p class="login-tip">莫愁拼豆管理后台</p>
+    </div>
+  </div>
+
+  <!-- App Layout -->
+  <div class="app-layout" id="appLayout">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div class="sidebar-brand">
+        <div class="sb-logo">豆</div>
+        <div>
+          <div class="sb-title">莫愁拼豆</div>
+          <div class="sb-sub">管理后台</div>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">主菜单</div>
+        <div class="nav-item active" data-section="dashboard" onclick="switchSection('dashboard')">
+          <span class="nav-icon">📊</span> 仪表盘
+        </div>
+        <div class="nav-item" data-section="stores" onclick="switchSection('stores')">
+          <span class="nav-icon">🏪</span> 门店管理
+        </div>
+        <div class="nav-item" data-section="products" onclick="switchSection('products')">
+          <span class="nav-icon">📦</span> 商品管理
+        </div>
+        <div class="nav-item" data-section="staff" onclick="switchSection('staff')">
+          <span class="nav-icon">👔</span> 员工管理
+        </div>
+        <div class="nav-item" data-section="orders" onclick="switchSection('orders')">
+          <span class="nav-icon">🛒</span> 订单管理
+        </div>
+        <div class="nav-section">系统</div>
+        <div class="nav-item" data-section="users" onclick="switchSection('users')">
+          <span class="nav-icon">👥</span> 用户管理
+        </div>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sf-avatar" id="sidebarAvatar">管</div>
+        <span class="sf-name" id="sidebarName">管理员</span>
+        <span class="sf-logout" onclick="handleLogout()">退出</span>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <div class="page-header">
+        <h2 id="pageTitle">仪表盘</h2>
+        <div id="pageActions"></div>
+      </div>
+      <div class="content-area">
+
+        <!-- Dashboard Section -->
+        <div class="section active" id="sec-dashboard">
+          <div class="stats-grid" id="dashStats">
+            <div class="stat-card"><div class="loading">加载中...</div></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><span class="card-title">门店概览</span></div>
+            <div class="card-body" id="dashStoreOverview"><div class="loading">加载中...</div></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><span class="card-title">最近订单</span></div>
+            <div class="card-body" id="dashRecentOrders"><div class="loading">加载中...</div></div>
+          </div>
+        </div>
+
+        <!-- Stores Section -->
+        <div class="section" id="sec-stores">
+          <div class="toolbar">
+            <input type="text" id="storeSearch" placeholder="搜索门店名称..." oninput="loadStores()">
+            <select id="storeCityFilter" onchange="loadStores()">
+              <option value="">全部城市</option>
+            </select>
+            <select id="storeStatusFilter" onchange="loadStores()">
+              <option value="">全部状态</option>
+              <option value="active">营业中</option>
+              <option value="closed">已歇业</option>
+            </select>
+            <button class="btn btn-ghost" onclick="loadStores()">刷新</button>
+            <button class="btn btn-primary" onclick="openStoreModal()">+ 新增门店</button>
+          </div>
+          <div class="card">
+            <div class="card-body" id="storeTable"><div class="loading">加载中...</div></div>
+          </div>
+        </div>
+
+        <!-- Products Section -->
+        <div class="section" id="sec-products">
+          <div class="toolbar">
+            <select id="prodStoreSelect" onchange="loadProducts()">
+              <option value="">请选择门店</option>
+            </select>
+            <select id="prodCategoryFilter" onchange="loadProducts()">
+              <option value="all">全部分类</option>
+              <option value="pattern">图案定制</option>
+              <option value="materials">材料包</option>
+              <option value="tools">工具</option>
+              <option value="service">服务</option>
+            </select>
+            <button class="btn btn-ghost" onclick="loadProducts()">刷新</button>
+            <button class="btn btn-primary" id="btnAddProduct" onclick="openProductModal()" disabled>+ 新增商品</button>
+          </div>
+          <div class="card">
+            <div class="card-body" id="productTable"><div class="empty">请先选择门店</div></div>
+          </div>
+        </div>
+
+        <!-- Staff Section -->
+        <div class="section" id="sec-staff">
+          <div class="toolbar">
+            <select id="staffStoreSelect" onchange="loadStaff()">
+              <option value="">请选择门店</option>
+            </select>
+            <button class="btn btn-ghost" onclick="loadStaff()">刷新</button>
+            <button class="btn btn-primary" id="btnAddStaff" onclick="openStaffModal()" disabled>+ 添加员工</button>
+          </div>
+          <div class="card">
+            <div class="card-body" id="staffTable"><div class="empty">请先选择门店</div></div>
+          </div>
+        </div>
+
+        <!-- Orders Section -->
+        <div class="section" id="sec-orders">
+          <div class="revenue-cards" id="orderRevenue" style="display:none;">
+            <div class="revenue-card"><div class="rc-value" id="revTotal">¥0</div><div class="rc-label">总营收</div></div>
+            <div class="revenue-card rc-alt"><div class="rc-value" id="revToday">¥0</div><div class="rc-label">今日营收</div></div>
+            <div class="revenue-card rc-dark"><div class="rc-value" id="revPending">0</div><div class="rc-label">待处理订单</div></div>
+          </div>
+          <div class="toolbar">
+            <select id="orderStoreSelect" onchange="loadOrders()">
+              <option value="">全部门店</option>
+            </select>
+            <select id="orderStatusFilter" onchange="loadOrders()">
+              <option value="all">全部状态</option>
+              <option value="pending">待支付</option>
+              <option value="paid">已支付</option>
+              <option value="completed">已完成</option>
+              <option value="cancelled">已取消</option>
+            </select>
+            <button class="btn btn-ghost" onclick="loadOrders()">刷新</button>
+          </div>
+          <div class="card">
+            <div class="card-body" id="orderTable"><div class="loading">加载中...</div></div>
+          </div>
+        </div>
+
+        <!-- Users Section -->
+        <div class="section" id="sec-users">
+          <div class="toolbar">
+            <button class="btn btn-sm active" onclick="filterUsers('all')" id="userTabAll" style="margin-right:8px;">全部</button>
+            <button class="btn btn-sm btn-ghost" onclick="filterUsers('owner')" id="userTabOwner">商家</button>
+            <button class="btn btn-sm btn-ghost" onclick="filterUsers('staff')" id="userTabStaff">员工</button>
+            <button class="btn btn-sm btn-ghost" onclick="filterUsers('customer')" id="userTabCustomer">顾客</button>
+            <input type="text" id="userSearch" placeholder="搜索昵称或手机号..." oninput="renderUsers()" style="margin-left:auto;">
+            <button class="btn btn-ghost" onclick="loadUsers()">刷新</button>
+          </div>
+          <div class="card">
+            <div class="card-body" id="userTable"><div class="loading">加载中...</div></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Store Modal -->
+  <div class="modal-overlay" id="storeModal">
+    <div class="modal">
+      <div class="modal-title">
+        <span id="storeModalTitle">新增门店</span>
+        <button class="modal-close" onclick="closeModal('storeModal')">&times;</button>
+      </div>
+      <input type="hidden" id="editStoreId">
+      <div class="form-group"><label>门店名称 *</label><input type="text" id="sName" placeholder="请输入门店名称"></div>
+      <div class="form-group"><label>所属城市 *</label><input type="text" id="sCity" placeholder="如：北京、仙桃"></div>
+      <div class="form-group"><label>详细地址</label><input type="text" id="sAddress" placeholder="请输入详细地址"></div>
+      <div class="form-group"><label>联系电话</label><input type="text" id="sPhone" placeholder="请输入联系电话"></div>
+      <div class="form-group"><label>门店描述</label><textarea id="sDesc" placeholder="请输入门店描述"></textarea></div>
+      <div class="form-group"><label>老板 OpenID</label><input type="text" id="sBossOpenid" placeholder="绑定老板的微信 OpenID"></div>
+      <div class="form-group"><label>状态</label><select id="sStatus"><option value="active">营业中</option><option value="closed">已歇业</option></select></div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" onclick="closeModal('storeModal')">取消</button>
+        <button class="btn btn-primary" onclick="saveStore()">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product Modal -->
+  <div class="modal-overlay" id="productModal">
+    <div class="modal">
+      <div class="modal-title">
+        <span id="productModalTitle">新增商品</span>
+        <button class="modal-close" onclick="closeModal('productModal')">&times;</button>
+      </div>
+      <input type="hidden" id="editProductId">
+      <div class="form-group"><label>商品名称 *</label><input type="text" id="pName" placeholder="请输入商品名称"></div>
+      <div class="form-group"><label>分类</label><select id="pCategory"><option value="pattern">图案定制</option><option value="materials">材料包</option><option value="tools">工具</option><option value="service">服务</option></select></div>
+      <div class="form-group"><label>价格 (元) *</label><input type="number" id="pPrice" placeholder="0.00" step="0.01"></div>
+      <div class="form-group"><label>原价 (元)</label><input type="number" id="pOrigPrice" placeholder="0.00" step="0.01"></div>
+      <div class="form-group"><label>库存</label><input type="number" id="pStock" placeholder="0"></div>
+      <div class="form-group"><label>标签 (逗号分隔)</label><input type="text" id="pTags" placeholder="如：热销, 新品"></div>
+      <div class="form-group"><label>描述</label><textarea id="pDesc" placeholder="请输入商品描述"></textarea></div>
+      <div class="form-group"><label>状态</label><select id="pStatus"><option value="online">上架</option><option value="offline">下架</option></select></div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" onclick="closeModal('productModal')">取消</button>
+        <button class="btn btn-primary" onclick="saveProduct()">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Staff Modal -->
+  <div class="modal-overlay" id="staffModal">
+    <div class="modal">
+      <div class="modal-title">
+        <span>添加员工</span>
+        <button class="modal-close" onclick="closeModal('staffModal')">&times;</button>
+      </div>
+      <div class="form-group"><label>手机号 *</label><input type="text" id="sfPhone" placeholder="请输入员工手机号"></div>
+      <div class="form-group"><label>姓名</label><input type="text" id="sfName" placeholder="请输入员工姓名"></div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" onclick="closeModal('staffModal')">取消</button>
+        <button class="btn btn-primary" onclick="saveStaff()">添加</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Store Detail Modal -->
+  <div class="modal-overlay" id="detailModal">
+    <div class="modal modal-lg">
+      <div class="modal-title">
+        <span id="detailTitle">门店详情</span>
+        <button class="modal-close" onclick="closeModal('detailModal')">&times;</button>
+      </div>
+      <div id="detailContent"><div class="loading">加载中...</div></div>
+    </div>
+  </div>
+
+  <!-- Edit User Role Modal -->
+  <div class="modal-overlay" id="editUserModal">
+    <div class="modal">
+      <div class="modal-title">
+        <span>编辑用户角色</span>
+        <button class="modal-close" onclick="closeModal('editUserModal')">&times;</button>
+      </div>
+      <input type="hidden" id="editUserId">
+      <div class="form-group"><label>用户昵称</label><input type="text" id="euNickName" disabled></div>
+      <div class="form-group"><label>手机号</label><input type="text" id="euPhone" disabled></div>
+      <div class="form-group"><label>角色</label><select id="euRole"><option value="customer">顾客</option><option value="staff">员工</option><option value="owner">商家</option><option value="admin">管理员</option></select></div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" onclick="closeModal('editUserModal')">取消</button>
+        <button class="btn btn-primary" onclick="saveUserRole()">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Mock wx global for CloudBase SDK
+    window.wx = window.wx || {};
+    window.wx.cloud = window.wx.cloud || {};
+    window.addEventListener('error', function(e) {
+      if (e.message && (e.message.includes('wx is not defined') || e.message.includes('wx is undefined'))) {
+        e.preventDefault(); e.stopPropagation(); return true;
+      }
+    }, true);
+  </script>
+  <script src="./cloudbase.full.js"></script>
+  <script>
+    // ===== Global State =====
+    let app = null;
+    let currentUser = null;
+    let authToken = null;
+    const ENV_ID = 'cloud1-d1gjep4vzdcd45ab9';
+
+    // Data caches
+    let allUsers = [];
+    let allStores = [];
+    let currentUserFilter = 'all';
+
+    // ===== Init =====
+    async function initCloudBase() {
+      try {
+        app = cloudbase.init({ env: ENV_ID });
+        console.log('[DEBUG] CloudBase initialized');
+        return true;
+      } catch (e) {
+        console.error('[DEBUG] CloudBase init failed:', e);
+        return false;
+      }
+    }
+
+    async function tryAnonymousLogin() {
+      try {
+        const auth = app.auth();
+        const loginState = await auth.getLoginState();
+        if (!loginState) {
+          await auth.anonymousAuthProvider().signIn();
+          console.log('[DEBUG] Anonymous login successful');
+        }
+        return true;
+      } catch (e) {
+        console.error('[DEBUG] Anonymous login failed:', e);
+        return false;
+      }
+    }
+
+    async function callFunction(name, data) {
+      if (!app) {
+        console.error('[DEBUG] CloudBase not initialized');
+        return { code: 500, message: 'CloudBase 未初始化' };
+      }
+      try {
+        const res = await app.callFunction({ name, data });
+        return res.result;
+      } catch (e) {
+        const errMsg = e.message || '';
+        if (errMsg.includes('wx is not defined') || errMsg.includes('wx is undefined')) {
+          console.log('[DEBUG] SDK internal wx error (non-critical)');
+          return null;
+        }
+        return { code: 500, message: '请求失败: ' + (e.message || '未知错误') };
+      }
+    }
+
+    // ===== Toast =====
+    function showToast(msg, type) {
+      const toast = document.createElement('div');
+      toast.className = 'toast toast-' + (type || 'success');
+      toast.textContent = msg;
+      document.body.appendChild(toast);
+      setTimeout(() => toast.remove(), 2500);
+    }
+
+    // ===== Modal Helpers =====
+    function openModal(id) { document.getElementById(id).classList.add('show'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('show'); }
+
+    // ===== Navigation =====
+    const sectionTitles = {
+      dashboard: '仪表盘', stores: '门店管理', products: '商品管理',
+      staff: '员工管理', orders: '订单管理', users: '用户管理'
+    };
+
+    function switchSection(name) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+
+      const sec = document.getElementById('sec-' + name);
+      if (sec) sec.classList.add('active');
+      const nav = document.querySelector(`[data-section="${name}"]`);
+      if (nav) nav.classList.add('active');
+      document.getElementById('pageTitle').textContent = sectionTitles[name] || name;
+      document.getElementById('pageActions').innerHTML = '';
+
+      if (name === 'dashboard') loadDashboard();
+      else if (name === 'stores') loadStores();
+      else if (name === 'products') { loadStoreSelects(); loadProducts(); }
+      else if (name === 'staff') { loadStoreSelects(); loadStaff(); }
+      else if (name === 'orders') { loadStoreSelects(); loadOrders(); }
+      else if (name === 'users') loadUsers();
+    }
+
+    // ===== Login =====
+    async function handleLogin(event) {
+      event.preventDefault();
+      const account = document.getElementById('account').value.trim();
+      const password = document.getElementById('password').value;
+      const loginBtn = document.getElementById('loginBtn');
+      const loginError = document.getElementById('loginError');
+
+      if (!account || !password) {
+        loginError.textContent = '请输入账号和密码';
+        loginError.style.display = 'block';
+        return;
+      }
+
+      loginBtn.disabled = true; loginBtn.textContent = '登录中...';
+      loginError.style.display = 'none';
+
+      if (!(await initCloudBase()) || !(await tryAnonymousLogin())) {
+        loginError.textContent = '初始化失败，请刷新重试';
+        loginError.style.display = 'block';
+        loginBtn.disabled = false; loginBtn.textContent = '登录';
+        return;
+      }
+
+      const result = await callFunction('authService', { action: 'webLogin', account, password });
+
+      if (result && result.code === 0) {
+        authToken = result.data.token;
+        currentUser = result.data;
+        localStorage.setItem('cb_auth_token', authToken);
+        localStorage.setItem('cb_admin_name', result.data.name);
+        localStorage.setItem('cb_admin_role', result.data.role);
+        document.getElementById('sidebarName').textContent = result.data.name;
+        document.getElementById('sidebarAvatar').textContent = result.data.name[0];
+        document.getElementById('loginPage').style.display = 'none';
+        document.getElementById('appLayout').classList.add('show');
+        loadDashboard();
+      } else {
+        loginError.textContent = (result && result.message) || '登录失败';
+        loginError.style.display = 'block';
+        loginBtn.disabled = false; loginBtn.textContent = '登录';
+      }
+    }
+
+    function handleLogout() {
+      authToken = null;
+      localStorage.clear();
+      document.getElementById('appLayout').classList.remove('show');
+      document.getElementById('loginPage').style.display = 'flex';
+      document.getElementById('password').value = '';
+    }
+
+    // ===== Dashboard =====
+    async function loadDashboard() {
+      const statsGrid = document.getElementById('dashStats');
+      statsGrid.innerHTML = '<div class="stat-card"><div class="loading"><div class="spinner"></div>加载中...</div></div>'.repeat(6);
+
+      const dashRes = await callFunction('adminService', { action: 'getDashboard' });
+      if (!dashRes || dashRes.code !== 0) {
+        statsGrid.innerHTML = '<div class="stat-card" style="grid-column:1/-1;"><div class="empty">加载失败</div></div>';
+        return;
+      }
+
+      const d = dashRes.data;
+      const stats = [
+        { icon: '🏪', label: '门店总数', value: d.totalStores, sub: d.activeStores + ' 营业中', bg: '#ffeaa7' },
+        { icon: '📦', label: '商品总数', value: d.totalGoods, sub: '', bg: '#e8f4f8' },
+        { icon: '🛒', label: '订单总数', value: d.totalOrders, sub: '', bg: '#fd79a8' },
+        { icon: '💰', label: '总营收', value: '¥' + (d.totalRevenue || 0).toFixed(2), sub: '', bg: '#d4edda' },
+        { icon: '👥', label: '用户总数', value: d.totalUsers, sub: d.totalOwners + ' 商家 · ' + d.totalStaff + ' 员工', bg: '#dfe6e9' },
+        { icon: '👔', label: '员工总数', value: d.totalStaff, sub: '', bg: '#d1ecf1' }
+      ];
+
+      statsGrid.innerHTML = stats.map(s =>
+        `<div class="stat-card">
+          <div class="sc-icon" style="background:${s.bg};">${s.icon}</div>
+          <div class="sc-value">${s.value}</div>
+          <div class="sc-label">${s.label}${s.sub ? '<br><span class="text-muted">'+s.sub+'</span>' : ''}</div>
+        </div>`
+      ).join('');
+
+      // Store overview
+      const storesRes = await callFunction('adminService', { action: 'getStores', pageSize: 10 });
+      let storeHtml = '<div class="empty">暂无门店数据</div>';
+      if (storesRes && storesRes.code === 0 && storesRes.data.list.length > 0) {
+        storeHtml = '<table><thead><tr><th>门店</th><th>城市</th><th>商品</th><th>订单</th><th>员工</th><th>营收</th><th>状态</th></tr></thead><tbody>' +
+          storesRes.data.list.map(s => `<tr>
+            <td><strong>${escHtml(s.name)}</strong></td>
+            <td>${escHtml(s.city||'-')}</td>
+            <td>${s.goodsCount||0}</td>
+            <td>${s.ordersCount||0}</td>
+            <td>${s.staffCount||0}</td>
+            <td class="text-brand">¥${(s.revenue||0).toFixed(2)}</td>
+            <td><span class="tag ${s.status==='active'?'tag-success':'tag-danger'}">${s.status==='active'?'营业中':'已歇业'}</span></td>
+          </tr>`).join('') + '</tbody></table>';
+      }
+      document.getElementById('dashStoreOverview').innerHTML = storeHtml;
+
+      // Recent orders
+      let orderHtml = '<div class="empty">暂无订单数据</div>';
+      const orders = d.recentOrders || [];
+      if (orders.length > 0) {
+        orderHtml = '<table><thead><tr><th>订单ID</th><th>商品</th><th>金额</th><th>状态</th><th>时间</th></tr></thead><tbody>' +
+          orders.map(o => `<tr>
+            <td class="text-muted">${(o._id||'').slice(-8)}</td>
+            <td>${escHtml(o.productName||o.items?.[0]?.name||'-')}</td>
+            <td>¥${(o.totalAmount||0).toFixed(2)}</td>
+            <td>${orderStatusTag(o.status)}</td>
+            <td>${formatTime(o.createdAt)}</td>
+          </tr>`).join('') + '</tbody></table>';
+      }
+      document.getElementById('dashRecentOrders').innerHTML = orderHtml;
+    }
+
+    // ===== Stores =====
+    async function loadStores() {
+      const container = document.getElementById('storeTable');
+      container.innerHTML = '<div class="loading"><div class="spinner"></div>加载中...</div>';
+
+      const keyword = document.getElementById('storeSearch').value.trim();
+      const city = document.getElementById('storeCityFilter').value;
+      const status = document.getElementById('storeStatusFilter').value;
+
+      const res = await callFunction('adminService', { action: 'getStores', keyword, city, status });
+      if (!res || res.code !== 0) {
+        container.innerHTML = '<div class="empty">加载失败: ' + ((res&&res.message)||'未知错误') + '</div>';
+        return;
+      }
+
+      allStores = res.data.list;
+      if (allStores.length === 0) {
+        container.innerHTML = '<div class="empty"><div class="empty-icon">🏪</div>暂无门店数据</div>';
+        return;
+      }
+
+      container.innerHTML = `<table><thead><tr>
+        <th>门店名称</th><th>城市</th><th>地址</th><th>商品数</th><th>订单数</th><th>员工数</th><th>营收</th><th>状态</th><th>操作</th>
+      </tr></thead><tbody>${allStores.map(s => `<tr>
+        <td><strong>${escHtml(s.name)}</strong></td>
+        <td>${escHtml(s.city||'-')}</td>
+        <td><span class="truncate">${escHtml(s.address||'-')}</span></td>
+        <td>${s.goodsCount||0}</td>
+        <td>${s.ordersCount||0}</td>
+        <td>${s.staffCount||0}</td>
+        <td class="text-brand">¥${(s.revenue||0).toFixed(2)}</td>
+        <td><span class="tag ${s.status==='active'?'tag-success':'tag-danger'}">${s.status==='active'?'营业中':'已歇业'}</span></td>
+        <td>
+          <button class="action-btn action-view" onclick="viewStoreDetail('${s._id}')">详情</button>
+          <button class="action-btn action-edit" onclick="editStore('${s._id}')">编辑</button>
+          <button class="action-btn action-delete" onclick="deleteStore('${s._id}')">关闭</button>
+        </td>
+      </tr>`).join('')}</tbody></table>`;
+    }
+
+    async function loadCityFilter() {
+      const res = await callFunction('adminService', { action: 'getCities' });
+      if (res && res.code === 0) {
+        const cities = res.data || [];
+        const opts = cities.map(c => `<option value="${c}">${c}</option>`).join('');
+        document.getElementById('storeCityFilter').innerHTML = '<option value="">全部城市</option>' + opts;
+      }
+    }
+
+    function openStoreModal(storeId) {
+      document.getElementById('editStoreId').value = storeId || '';
+      document.getElementById('storeModalTitle').textContent = storeId ? '编辑门店' : '新增门店';
+      if (storeId) {
+        const s = allStores.find(x => x._id === storeId);
+        if (s) {
+          document.getElementById('sName').value = s.name || '';
+          document.getElementById('sCity').value = s.city || '';
+          document.getElementById('sAddress').value = s.address || '';
+          document.getElementById('sPhone').value = s.phone || '';
+          document.getElementById('sDesc').value = s.desc || '';
+          document.getElementById('sBossOpenid').value = s.bossOpenid || '';
+          document.getElementById('sStatus').value = s.status || 'active';
+        }
+      } else {
+        ['sName','sCity','sAddress','sPhone','sDesc','sBossOpenid'].forEach(id => document.getElementById(id).value = '');
+        document.getElementById('sStatus').value = 'active';
+      }
+      openModal('storeModal');
+    }
+
+    function editStore(storeId) { openStoreModal(storeId); }
+
+    async function saveStore() {
+      const storeId = document.getElementById('editStoreId').value;
+      const data = {
+        action: storeId ? 'updateStore' : 'createStore',
+        name: document.getElementById('sName').value.trim(),
+        city: document.getElementById('sCity').value.trim(),
+        address: document.getElementById('sAddress').value.trim(),
+        phone: document.getElementById('sPhone').value.trim(),
+        desc: document.getElementById('sDesc').value.trim(),
+        bossOpenid: document.getElementById('sBossOpenid').value.trim(),
+        status: document.getElementById('sStatus').value
+      };
+      if (storeId) data.storeId = storeId;
+
+      if (!data.name) { showToast('请输入门店名称', 'error'); return; }
+      if (!data.city) { showToast('请输入所属城市', 'error'); return; }
+
+      const res = await callFunction('adminService', data);
+      if (res && res.code === 0) {
+        showToast(storeId ? '门店更新成功' : '门店创建成功');
+        closeModal('storeModal');
+        loadStores();
+        loadStoreSelects();
+      } else {
+        showToast((res&&res.message)||'操作失败', 'error');
+      }
+    }
+
+    async function deleteStore(storeId) {
+      if (!confirm('确定要关闭该门店吗？')) return;
+      const res = await callFunction('adminService', { action: 'deleteStore', storeId });
+      if (res && res.code === 0) {
+        showToast('门店已关闭');
+        loadStores();
+        loadStoreSelects();
+      } else {
+        showToast((res&&res.message)||'操作失败', 'error');
+      }
+    }
+
+    async function viewStoreDetail(storeId) {
+      openModal('detailModal');
+      document.getElementById('detailContent').innerHTML = '<div class="loading"><div class="spinner"></div>加载中...</div>';
+
+      const res = await callFunction('adminService', { action: 'getStoreDetail', storeId });
+      if (!res || res.code !== 0) {
+        document.getElementById('detailContent').innerHTML = '<div class="empty">加载失败</div>';
+        return;
+      }
+
+      const s = res.data.store;
+      const goods = res.data.goods || [];
+      const staffs = res.data.staffs || [];
+      const orders = res.data.recentOrders || [];
+      document.getElementById('detailTitle').textContent = s.name + ' - 详情';
+
+      document.getElementById('detailContent').innerHTML = `
+        <div class="store-detail-grid">
+          <div class="detail-section">
+            <h4>基本信息</h4>
+            <table>
+              <tr><td style="color:#636e72;width:80px;">名称</td><td><strong>${escHtml(s.name)}</strong></td></tr>
+              <tr><td style="color:#636e72;">城市</td><td>${escHtml(s.city||'-')}</td></tr>
+              <tr><td style="color:#636e72;">地址</td><td>${escHtml(s.address||'-')}</td></tr>
+              <tr><td style="color:#636e72;">电话</td><td>${escHtml(s.phone||'-')}</td></tr>
+              <tr><td style="color:#636e72;">描述</td><td>${escHtml(s.desc||'-')}</td></tr>
+              <tr><td style="color:#636e72;">状态</td><td><span class="tag ${s.status==='active'?'tag-success':'tag-danger'}">${s.status==='active'?'营业中':'已歇业'}</span></td></tr>
+            </table>
+          </div>
+          <div class="detail-section">
+            <h4>营收数据</h4>
+            <div style="font-size:36px;font-weight:700;color:#E07A5F;">¥${(res.data.revenue||0).toFixed(2)}</div>
+            <div class="text-muted">总营收</div>
+            <div style="margin-top:16px;display:flex;gap:24px;">
+              <div><div style="font-size:24px;font-weight:600;">${goods.length}</div><div class="text-muted">商品数</div></div>
+              <div><div style="font-size:24px;font-weight:600;">${staffs.length}</div><div class="text-muted">员工数</div></div>
+              <div><div style="font-size:24px;font-weight:600;">${orders.length}</div><div class="text-muted">最近订单</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="detail-section">
+          <h4>商品列表 (${goods.length})</h4>
+          ${goods.length === 0 ? '<div class="text-muted">暂无商品</div>' : `<table><thead><tr><th>名称</th><th>分类</th><th>价格</th><th>销量</th></tr></thead><tbody>${goods.map(g => `<tr><td>${escHtml(g.name)}</td><td>${categoryName(g.category)}</td><td>¥${(g.price||0).toFixed(2)}</td><td>${g.sales||0}</td></tr>`).join('')}</tbody></table>`}
+        </div>
+        <div class="detail-section">
+          <h4>员工列表 (${staffs.length})</h4>
+          ${staffs.length === 0 ? '<div class="text-muted">暂无员工</div>' : `<table><thead><tr><th>姓名</th><th>手机号</th><th>状态</th></tr></thead><tbody>${staffs.map(st => `<tr><td>${escHtml(st.name)}</td><td>${escHtml(st.phone||'-')}</td><td><span class="tag tag-success">在职</span></td></tr>`).join('')}</tbody></table>`}
+        </div>
+      `;
+    }
+
+    // ===== Products =====
+    async function loadStoreSelects() {
+      const res = await callFunction('adminService', { action: 'getStores', pageSize: 100 });
+      if (res && res.code === 0) {
+        allStores = res.data.list;
+        const opts = allStores.filter(s => s.status === 'active').map(s => `<option value="${s._id}">${s.name} (${s.city})</option>`).join('');
+        ['prodStoreSelect', 'staffStoreSelect', 'orderStoreSelect'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) {
+            const defVal = id === 'orderStoreSelect' ? '<option value="">全部门店</option>' : '<option value="">请选择门店</option>';
+            el.innerHTML = defVal + opts;
+          }
+        });
+      }
+    }
+
+    async function loadProducts() {
+      const storeId = document.getElementById('prodStoreSelect').value;
+      const container = document.getElementById('productTable');
+      const btnAdd = document.getElementById('btnAddProduct');
+
+      if (!storeId) {
+        container.innerHTML = '<div class="empty">请先选择门店</div>';
+        btnAdd.disabled = true;
+        return;
+      }
+      btnAdd.disabled = false;
+      container.innerHTML = '<div class="loading"><div class="spinner"></div>加载中...</div>';
+
+      const category = document.getElementById('prodCategoryFilter').value;
+      const res = await callFunction('adminService', { action: 'getStoreProducts', storeId, category });
+      if (!res || res.code !== 0) {
+        container.innerHTML = '<div class="empty">加载失败</div>';
+        return;
+      }
+
+      const products = res.data.list;
+      if (products.length === 0) {
+        container.innerHTML = '<div class="empty"><div class="empty-icon">📦</div>暂无商品</div>';
+        return;
+      }
+
+      container.innerHTML = `<table><thead><tr>
+        <th>商品名称</th><th>分类</th><th>价格</th><th>原价</th><th>库存</th><th>销量</th><th>状态</th><th>操作</th>
+      </tr></thead><tbody>${products.map(p => `<tr>
+        <td><strong>${escHtml(p.name)}</strong></td>
+        <td><span class="tag tag-info">${categoryName(p.category)}</span></td>
+        <td class="text-brand">¥${(p.price||0).toFixed(2)}</td>
+        <td class="text-muted">${p.originalPrice ? '¥'+p.originalPrice.toFixed(2) : '-'}</td>
+        <td>${p.stock||0}</td>
+        <td>${p.sales||0}</td>
+        <td><span class="tag ${p.status==='online'?'tag-success':'tag-default'}">${p.status==='online'?'上架':'下架'}</span></td>
+        <td>
+          <button class="action-btn action-edit" onclick="editProduct('${p._id}','${storeId}')">编辑</button>
+          <button class="action-btn action-delete" onclick="deleteProduct('${p._id}')">删除</button>
+        </td>
+      </tr>`).join('')}</tbody></table>`;
+    }
+
+    function openProductModal(productId) {
+      const storeId = document.getElementById('prodStoreSelect').value;
+      if (!productId && !storeId) { showToast('请先选择门店', 'error'); return; }
+      document.getElementById('editProductId').value = productId || '';
+      document.getElementById('productModalTitle').textContent = productId ? '编辑商品' : '新增商品';
+      if (productId) {
+        // Load product data from the table row - we'll store products globally
+        document.getElementById('pName').value = '';
+        document.getElementById('pPrice').value = '';
+        document.getElementById('pOrigPrice').value = '';
+        document.getElementById('pStock').value = '';
+        document.getElementById('pTags').value = '';
+        document.getElementById('pDesc').value = '';
+        document.getElementById('pCategory').value = 'pattern';
+        document.getElementById('pStatus').value = 'online';
+      } else {
+        ['pName','pPrice','pOrigPrice','pStock','pTags','pDesc'].forEach(id => document.getElementById(id).value = '');
+        document.getElementById('pCategory').value = 'pattern';
+        document.getElementById('pStatus').value = 'online';
+      }
+      openModal('productModal');
+    }
+
+    async function editProduct(productId, storeId) {
+      // Fetch product detail
+      const res = await callFunction('adminService', { action: 'getStoreProducts', storeId });
+      if (res && res.code === 0) {
+        const p = res.data.list.find(x => x._id === productId);
+        if (p) {
+          document.getElementById('editProductId').value = productId;
+          document.getElementById('productModalTitle').textContent = '编辑商品';
+          document.getElementById('pName').value = p.name || '';
+          document.getElementById('pPrice').value = p.price || '';
+          document.getElementById('pOrigPrice').value = p.originalPrice || '';
+          document.getElementById('pStock').value = p.stock || '';
+          document.getElementById('pTags').value = (p.tags||[]).join(', ');
+          document.getElementById('pDesc').value = p.desc || '';
+          document.getElementById('pCategory').value = p.category || 'pattern';
+          document.getElementById('pStatus').value = p.status || 'online';
+          openModal('productModal');
+        }
+      }
+    }
+
+    async function saveProduct() {
+      const productId = document.getElementById('editProductId').value;
+      const storeId = document.getElementById('prodStoreSelect').value;
+      const store = allStores.find(s => s._id === storeId);
+
+      const data = {
+        action: productId ? 'updateProduct' : 'createProduct',
+        storeId: storeId,
+        name: document.getElementById('pName').value.trim(),
+        price: parseFloat(document.getElementById('pPrice').value) || 0,
+        originalPrice: parseFloat(document.getElementById('pOrigPrice').value) || null,
+        stock: parseInt(document.getElementById('pStock').value) || 0,
+        tags: document.getElementById('pTags').value.split(',').map(t => t.trim()).filter(Boolean),
+        desc: document.getElementById('pDesc').value.trim(),
+        category: document.getElementById('pCategory').value,
+        status: document.getElementById('pStatus').value,
+        bossOpenid: store ? store.bossOpenid : ''
+      };
+      if (productId) data.productId = productId;
+
+      if (!data.name) { showToast('请输入商品名称', 'error'); return; }
+      if (!data.price) { showToast('请输入价格', 'error'); return; }
+
+      const res = await callFunction('adminService', data);
+      if (res && res.code === 0) {
+        showToast(productId ? '商品更新成功' : '商品创建成功');
+        closeModal('productModal');
+        loadProducts();
+      } else {
+        showToast((res&&res.message)||'操作失败', 'error');
+      }
+    }
+
+    async function deleteProduct(productId) {
+      if (!confirm('确定要删除该商品吗？')) return;
+      const res = await callFunction('adminService', { action: 'deleteProduct', productId });
+      if (res && res.code === 0) {
+        showToast('商品已删除');
+        loadProducts();
+      } else {
+        showToast((res&&res.message)||'操作失败', 'error');
+      }
+    }
+
+    // ===== Staff =====
+    async function loadStaff() {
+      const storeId = document.getElementById('staffStoreSelect').value;
+      const container = document.getElementById('staffTable');
+      const btnAdd = document.getElementById('btnAddStaff');
+      if (!storeId) { container.innerHTML = '<div class="empty">请先选择门店</div>'; btnAdd.disabled = true; return; }
+      btnAdd.disabled = false;
+      container.innerHTML = '<div class="loading"><div class="spinner"></div>加载中...</div>';
+
+      const res = await callFunction('adminService', { action: 'getStoreStaff', storeId });
+      if (!res || res.code !== 0) { container.innerHTML = '<div class="empty">加载失败</div>'; return; }
+
+      const staffs = res.data || [];
+      if (staffs.length === 0) { container.innerHTML = '<div class="empty"><div class="empty-icon">👔</div>暂无员工</div>'; return; }
+
+      container.innerHTML = `<table><thead><tr>
+        <th>姓名</th><th>手机号</th><th>角色</th><th>状态</th><th>加入时间</th><th>操作</th>
+      </tr></thead><tbody>${staffs.map(st => `<tr>
+        <td><strong>${escHtml(st.name)}</strong></td>
+        <td>${escHtml(st.phone||'-')}</td>
+        <td><span class="tag role-staff">员工</span></td>
+        <td><span class="tag ${st.deleted?'tag-danger':'tag-success'}">${st.deleted?'已移除':'在职'}</span></td>
+        <td>${formatTime(st.createdAt)}</td>
+        <td><button class="action-btn action-delete" onclick="removeStaff('${st._id}')">移除</button></td>
+      </tr>`).join('')}</tbody></table>`;
+    }
+
+    function openStaffModal() {
+      document.getElementById('sfPhone').value = '';
+      document.getElementById('sfName').value = '';
+      openModal('staffModal');
+    }
+
+    async function saveStaff() {
+      const storeId = document.getElementById('staffStoreSelect').value;
+      const phone = document.getElementById('sfPhone').value.trim();
+      const name = document.getElementById('sfName').value.trim();
+      if (!phone) { showToast('请输入手机号', 'error'); return; }
+      if (!/^1[3-9]\d{9}$/.test(phone)) { showToast('手机号格式不正确', 'error'); return; }
+
+      const res = await callFunction('adminService', { action: 'addStoreStaff', storeId, phone, name });
+      if (res && res.code === 0) {
+        showToast('员工添加成功');
+        closeModal('staffModal');
+        loadStaff();
+      } else {
+        showToast((res&&res.message)||'添加失败', 'error');
+      }
+    }
+
+    async function removeStaff(staffId) {
+      if (!confirm('确定要移除该员工吗？')) return;
+      const res = await callFunction('adminService', { action: 'removeStoreStaff', staffId });
+      if (res && res.code === 0) { showToast('员工已移除'); loadStaff(); }
+      else showToast((res&&res.message)||'操作失败', 'error');
+    }
+
+    // ===== Orders =====
+    async function loadOrders() {
+      const storeId = document.getElementById('orderStoreSelect').value;
+      const status = document.getElementById('orderStatusFilter').value;
+      const container = document.getElementById('orderTable');
+      const revSection = document.getElementById('orderRevenue');
+      container.innerHTML = '<div class="loading"><div class="spinner"></div>加载中...</div>';
+
+      // If store selected, show financials
+      if (storeId) {
+        const finRes = await callFunction('adminService', { action: 'getStoreFinancials', storeId });
+        if (finRes && finRes.code === 0) {
+          revSection.style.display = '';
+          document.getElementById('revTotal').textContent = '¥' + (finRes.data.totalRevenue||0).toFixed(2);
+          document.getElementById('revToday').textContent = '¥' + (finRes.data.todayRevenue||0).toFixed(2);
+          document.getElementById('revPending').textContent = finRes.data.pendingOrders||0;
+        }
+      } else {
+        revSection.style.display = 'none';
+      }
+
+      const store = allStores.find(s => s._id === storeId);
+      const params = { action: storeId ? 'getStoreOrders' : 'getAllOrders', status };
+      if (storeId) { params.storeId = storeId; if (store) params.bossOpenid = store.bossOpenid; }
+
+      const res = await callFunction('adminService', params);
+      if (!res || res.code !== 0) { container.innerHTML = '<div class="empty">加载失败</div>'; return; }
+
+      const orders = res.data.list;
+      if (orders.length === 0) { container.innerHTML = '<div class="empty"><div class="empty-icon">🛒</div>暂无订单</div>'; return; }
+
+      container.innerHTML = `<table><thead><tr>
+        <th>订单ID</th><th>商品</th><th>金额</th><th>状态</th><th>时间</th>
+      </tr></thead><tbody>${orders.map(o => `<tr>
+        <td class="text-muted">${(o._id||'').slice(-8)}</td>
+        <td>${escHtml(o.productName||(o.items&&o.items[0]?o.items[0].name:'-'))}</td>
+        <td class="text-brand"><strong>¥${(o.totalAmount||0).toFixed(2)}</strong></td>
+        <td>${orderStatusTag(o.status)}</td>
+        <td>${formatTime(o.createdAt)}</td>
+      </tr>`).join('')}</tbody></table>`;
+    }
+
+    // ===== Users =====
+    async function loadUsers() {
+      const container = document.getElementById('userTable');
+      container.innerHTML = '<div class="loading"><div class="spinner"></div>加载中...</div>';
+
+      const res = await callFunction('authService', { action: 'getAllUsers' });
+      if (res && res.code === 0) { allUsers = res.data || []; renderUsers(); }
+      else container.innerHTML = '<div class="empty">加载失败</div>';
+    }
+
+    function filterUsers(role) {
+      currentUserFilter = role;
+      ['all','owner','staff','customer'].forEach(r => {
+        const btn = document.getElementById('userTab'+r.charAt(0).toUpperCase()+r.slice(1));
+        if (btn) { btn.className = r === role ? 'btn btn-sm active' : 'btn btn-sm btn-ghost'; }
+      });
+      renderUsers();
+    }
+
+    function renderUsers() {
+      const container = document.getElementById('userTable');
+      const searchText = (document.getElementById('userSearch')?.value || '').toLowerCase();
+      let filtered = allUsers;
+      if (currentUserFilter !== 'all') filtered = filtered.filter(u => u.role === currentUserFilter);
+      if (searchText) filtered = filtered.filter(u => (u.nickName||'').toLowerCase().includes(searchText) || (u.phoneNumber||'').includes(searchText));
+
+      if (filtered.length === 0) { container.innerHTML = '<div class="empty">暂无用户</div>'; return; }
+
+      const roleLabels = { admin:'管理员', owner:'商家', staff:'员工', customer:'顾客' };
+      const roleClasses = { admin:'role-admin', owner:'role-owner', staff:'role-staff', customer:'role-customer' };
+
+      container.innerHTML = `<table><thead><tr>
+        <th>用户信息</th><th>手机号</th><th>角色</th><th>状态</th><th>注册时间</th><th>操作</th>
+      </tr></thead><tbody>${filtered.map(u => `<tr>
+        <td>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div style="width:40px;height:40px;border-radius:50%;background:#E07A5F;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;">${(u.nickName||'?')[0]}</div>
+            <div>
+              <div style="font-weight:500;">${escHtml(u.nickName||'未设置昵称')}</div>
+              <div style="font-size:12px;color:#8c8c8c;">${u.openid?u.openid.slice(0,10)+'...':'无'}</div>
+            </div>
+          </div>
+        </td>
+        <td>${escHtml(u.phoneNumber||'-')}</td>
+        <td><span class="tag ${roleClasses[u.role]||'role-customer'}">${roleLabels[u.role]||u.role}</span></td>
+        <td>${u.status==='active'?'正常':u.status||'正常'}</td>
+        <td>${formatTime(u.createdAt)}</td>
+        <td><button class="action-btn action-edit" onclick="openUserEdit('${u._id}')">编辑</button></td>
+      </tr>`).join('')}</tbody></table>`;
+    }
+
+    function openUserEdit(userId) {
+      const user = allUsers.find(u => u._id === userId);
+      if (!user) return;
+      document.getElementById('editUserId').value = userId;
+      document.getElementById('euNickName').value = user.nickName || '';
+      document.getElementById('euPhone').value = user.phoneNumber || '';
+      document.getElementById('euRole').value = user.role || 'customer';
+      openModal('editUserModal');
+    }
+
+    async function saveUserRole() {
+      const userId = document.getElementById('editUserId').value;
+      const newRole = document.getElementById('euRole').value;
+      const res = await callFunction('authService', { action: 'updateUserRoleById', userId, newRole });
+      if (res === null) { closeModal('editUserModal'); loadUsers(); return; }
+      if (res && res.code === 0) { showToast('角色更新成功'); closeModal('editUserModal'); loadUsers(); }
+      else showToast((res&&res.message)||'更新失败', 'error');
+    }
+
+    // ===== Helpers =====
+    function escHtml(str) {
+      if (!str) return '';
+      return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    function formatTime(ts) {
+      if (!ts) return '-';
+      try { return new Date(ts).toLocaleDateString('zh-CN', { year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit' }); }
+      catch(e) { return '-'; }
+    }
+
+    function categoryName(c) {
+      const map = { pattern:'图案定制', materials:'材料包', tools:'工具', service:'服务' };
+      return map[c] || c || '-';
+    }
+
+    function orderStatusTag(s) {
+      const map = { pending: ['待支付','warning'], paid: ['已支付','info'], processing: ['制作中','info'], completed: ['已完成','success'], cancelled: ['已取消','default'] };
+      const [label, cls] = map[s] || [s||'未知','default'];
+      return `<span class="tag tag-${cls}">${label}</span>`;
+    }
+
+    // ===== Auto-login =====
+    (async function() {
+      const savedToken = localStorage.getItem('cb_auth_token');
+      const savedName = localStorage.getItem('cb_admin_name');
+      if (savedToken && savedName) {
+        if (!(await initCloudBase()) || !(await tryAnonymousLogin())) {
+          localStorage.clear();
+          return;
+        }
+        authToken = savedToken;
+        currentUser = { token: savedToken, name: savedName, role: localStorage.getItem('cb_admin_role') };
+        document.getElementById('sidebarName').textContent = savedName;
+        document.getElementById('sidebarAvatar').textContent = savedName[0];
+        document.getElementById('loginPage').style.display = 'none';
+        document.getElementById('appLayout').classList.add('show');
+        loadDashboard();
+        loadCityFilter();
+        loadStoreSelects();
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<view class="page">
+  <!-- Loading -->
+  <view class="loading-wrap" wx:if="{{loading}}">
+    <view class="loading-icon"></view>
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- Error -->
+  <view class="error-wrap" wx:elif="{{error}}">
+    <text class="error-icon">⚠</text>
+    <text class="error-text">作品不存在或加载失败</text>
+    <view class="error-btn" bindtap="onBack">
+      <text>返回</text>
+    </view>
+  </view>
+
+  <!-- Content -->
+  <block wx:else>
+    <!-- Cover Image -->
+    <view class="cover-section">
+      <image class="cover-image" src="{{work.cover}}" mode="widthFix" />
+    </view>
+
+    <!-- User Info -->
+    <view class="user-section">
+      <view class="user-card">
+        <view class="user-info">
+          <view class="user-avatar">
+            <image class="avatar-img" src="{{work.avatar}}" mode="aspectFill" />
+          </view>
+          <view class="user-detail">
+            <text class="user-name">{{work.author}}</text>
+            <text class="user-time">{{work.time}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- Title & Desc -->
+    <view class="content-section">
+      <view class="title-row">
+        <text class="work-title">{{work.title}}</text>
+      </view>
+      <text class="work-desc">{{work.desc}}</text>
+    </view>
+
+    <!-- Stats -->
+    <view class="stats-section">
+      <view class="stat-item">
+        <text class="stat-icon">👁</text>
+        <text class="stat-num">{{work.views}}</text>
+      </view>
+      <view class="stat-item" bindtap="onLike">
+        <text class="stat-icon">{{isLiked ? '❤️' : '🤍'}}</text>
+        <text class="stat-num">{{likeCount}}</text>
+      </view>
+      <view class="stat-item" bindtap="onComment">
+        <text class="stat-icon">💬</text>
+        <text class="stat-num">{{commentCount}}</text>
+      </view>
+      <view class="stat-item" bindtap="onCollect">
+        <text class="stat-icon">{{isCollected ? '⭐' : '☆'}}</text>
+        <text class="stat-num">{{collectCount}}</text>
+      </view>
+    </view>
+
+    <!-- Comments Section -->
+    <view class="comments-section">
+      <view class="section-header">
+        <text class="section-title">评论</text>
+      </view>
+      <view class="comment-list" wx:if="{{comments.length > 0}}">
+        <view class="comment-item" wx:for="{{comments}}" wx:key="index">
+          <view class="comment-avatar">
+            <image class="avatar-img" src="{{item.avatar}}" mode="aspectFill" />
+          </view>
+          <view class="comment-body">
+            <text class="comment-author">{{item.author}}</text>
+            <text class="comment-text">{{item.content}}</text>
+            <text class="comment-time">{{item.time}}</text>
+          </view>
+        </view>
+      </view>
+      <view class="empty-comments" wx:else>
+        <text class="empty-text">暂无评论，来抢沙发~</text>
+      </view>
+    </view>
+
+    <!-- Bottom Action Bar -->
+    <view class="action-bar">
+      <view class="action-input" bindtap="onFocusComment">
+        <text class="input-hint">说点什么...</text>
+      </view>
+      <view class="action-btns">
+        <view class="action-btn" bindtap="onLike">{{isLiked ? '❤️' : '🤍'}}</view>
+        <view class="action-btn" bindtap="onCollect">{{isCollected ? '⭐' : '☆'}}</view>
+        <view class="order-btn" bindtap="onOrder">立即定制</view>
+      </view>
+    </view>
+  </block>
+</view>

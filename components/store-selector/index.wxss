@@ -1,0 +1,319 @@
+.store-selector-mask {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+}
+
+.store-selector-panel {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  max-height: 80vh;
+  background: #fff;
+  border-radius: 32rpx 32rpx 0 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ===== Header ===== */
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 32rpx 32rpx 24rpx;
+  border-bottom: 1rpx solid #F0EBE7;
+}
+
+.panel-title {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #2D2D2D;
+}
+
+.close-btn {
+  width: 56rpx; height: 56rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #F5F5F5;
+  border-radius: 50%;
+}
+
+.close-icon {
+  font-size: 36rpx;
+  color: #8C8C8C;
+  line-height: 1;
+}
+
+/* ===== City Bar (city mode, 2+ cities) ===== */
+.city-bar {
+  padding: 24rpx 32rpx;
+  border-bottom: 1rpx solid #F0EBE7;
+}
+
+.city-label {
+  font-size: 24rpx;
+  color: #8C8C8C;
+  margin-bottom: 16rpx;
+  display: block;
+}
+
+.city-row {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.city-chip {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 22rpx 0;
+  background: #F5F5F5;
+  border: 2rpx solid transparent;
+  border-radius: 20rpx;
+  font-size: 30rpx;
+  color: #666;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.city-chip.active {
+  background: linear-gradient(135deg, #FF7EB3, #E07A5F);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 4rpx 16rpx rgba(224, 122, 95, 0.25);
+}
+
+.city-gps-btn {
+  flex-shrink: 0;
+  padding: 22rpx 24rpx;
+  background: #FDF2EF;
+  border: 1rpx solid rgba(224, 122, 95, 0.15);
+  border-radius: 20rpx;
+  font-size: 24rpx;
+  color: #E07A5F;
+}
+
+/* ===== Status Bar ===== */
+.status-bar {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  padding: 16rpx 32rpx;
+  background: #FAF8F5;
+  border-bottom: 1rpx solid #F0EBE7;
+}
+
+.status-icon {
+  font-size: 24rpx;
+}
+
+.status-text {
+  flex: 1;
+  font-size: 24rpx;
+  color: #8C8C8C;
+}
+
+.status-gps {
+  flex-shrink: 0;
+  font-size: 24rpx;
+  color: #E07A5F;
+  padding: 6rpx 16rpx;
+  background: #FDF2EF;
+  border-radius: 20rpx;
+}
+
+/* ===== Store List ===== */
+.store-list {
+  flex: 1;
+  max-height: 46vh;
+  padding: 8rpx 0;
+}
+
+.store-item {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 32rpx;
+  border-bottom: 1rpx solid #F5F5F5;
+}
+
+.store-item:active { background: #F9F9F9; }
+
+.store-item.active { background: #FDF2EF; }
+
+.store-avatar {
+  width: 88rpx; height: 88rpx;
+  background: linear-gradient(135deg, #E07A5F, #F2A68D);
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+
+.store-letter {
+  font-size: 36rpx;
+  color: #fff;
+  font-weight: 600;
+}
+
+.store-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.store-name-row {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  margin-bottom: 4rpx;
+}
+
+.store-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #2D2D2D;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.store-city-tag {
+  font-size: 20rpx;
+  color: #E07A5F;
+  background: #FDF2EF;
+  padding: 2rpx 10rpx;
+  border-radius: 10rpx;
+  flex-shrink: 0;
+}
+
+.store-desc {
+  font-size: 24rpx;
+  color: #8C8C8C;
+  display: block;
+  margin-bottom: 4rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.store-address {
+  font-size: 22rpx;
+  color: #999;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.store-check {
+  width: 44rpx; height: 44rpx;
+  background: #E07A5F;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 16rpx;
+  flex-shrink: 0;
+}
+
+.check-icon {
+  font-size: 24rpx;
+  color: #fff;
+}
+
+/* ===== Empty & Prompt ===== */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 80rpx 32rpx;
+}
+
+.empty-icon {
+  font-size: 80rpx;
+  margin-bottom: 24rpx;
+}
+
+.empty-text {
+  font-size: 30rpx;
+  color: #2D2D2D;
+  margin-bottom: 20rpx;
+}
+
+.empty-action {
+  padding: 12rpx 28rpx;
+  background: #FDF2EF;
+  border: 1rpx solid rgba(224, 122, 95, 0.15);
+  border-radius: 28rpx;
+  font-size: 26rpx;
+  color: #E07A5F;
+}
+
+.city-prompt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 64rpx 48rpx;
+}
+
+.city-prompt-icon {
+  font-size: 100rpx;
+  margin-bottom: 24rpx;
+}
+
+.city-prompt-text {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #2D2D2D;
+  margin-bottom: 12rpx;
+}
+
+.city-prompt-hint {
+  font-size: 24rpx;
+  color: #8C8C8C;
+  text-align: center;
+  line-height: 1.6;
+}
+
+/* ===== Loading ===== */
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60rpx 32rpx;
+}
+
+.loading-spinner {
+  width: 48rpx; height: 48rpx;
+  border: 4rpx solid #F0EBE7;
+  border-top-color: #E07A5F;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading-text {
+  font-size: 26rpx;
+  color: #8C8C8C;
+  margin-top: 20rpx;
+}
+
+/* ===== Footer ===== */
+.panel-footer {
+  padding: 20rpx 32rpx;
+  border-top: 1rpx solid #F0EBE7;
+  text-align: center;
+}
+
+.footer-hint {
+  font-size: 24rpx;
+  color: #8C8C8C;
+}

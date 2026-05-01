@@ -1,12 +1,237 @@
 page {
   --brand: #E07A5F;
+  --brand-pale: #FDF2EF;
   --bg: #FAF8F5;
+  --surface: #FFFFFF;
+  --text: #2D2D2D;
+  --text-sec: #8C8C8C;
+  --border: #F0EBE7;
   background: var(--bg);
   font-family: "PingFang SC", "Helvetica Neue", sans-serif;
 }
 
-.page { min-height: 100vh; }
-.section { padding: 32rpx 0; }
-.inline-input { text-align: right; font-size: 28rpx; min-width: 300rpx; }
-.btn-wrap { padding: 0 40rpx; }
-.save-btn { background: var(--brand) !important; border-color: var(--brand) !important; height: 88rpx !important; line-height: 88rpx !important; font-size: 30rpx !important; font-weight: 600 !important; box-shadow: 0 6rpx 24rpx rgba(224, 122, 95, 0.3) !important; }
+.page { min-height: 100vh; padding-bottom: 120rpx; }
+
+/* ===== Profile Section ===== */
+.profile-section {
+  padding: 32rpx;
+}
+
+.profile-card {
+  background: var(--surface);
+  border-radius: 24rpx;
+  padding: 32rpx;
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+}
+
+.avatar-wrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.avatar-img {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  border: 4rpx solid var(--border);
+  overflow: hidden;
+  display: block;
+}
+
+.avatar-placeholder {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  background: var(--brand-pale);
+  border: 4rpx solid var(--brand);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.avatar-initials {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: var(--brand);
+}
+
+.avatar-edit-icon {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 36rpx;
+  height: 36rpx;
+  border-radius: 50%;
+  background: var(--brand);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2rpx solid #fff;
+}
+
+.profile-detail {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.nickname-input {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: var(--text);
+  background: transparent;
+  padding: 0;
+  width: 100%;
+}
+
+.nickname-placeholder {
+  font-size: 32rpx;
+  color: #AAAAAA;
+}
+
+.profile-id {
+  font-size: 22rpx;
+  color: var(--text-sec);
+}
+
+.profile-arrow {
+  flex-shrink: 0;
+}
+
+/* ===== Section ===== */
+.section {
+  padding: 0 32rpx 24rpx;
+}
+
+.section-header {
+  margin-bottom: 16rpx;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* ===== Menu Card ===== */
+.menu-card {
+  background: var(--surface);
+  border-radius: 24rpx;
+  overflow: hidden;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28rpx 24rpx;
+}
+
+.menu-item.no-border {
+  padding: 24rpx 24rpx;
+}
+
+.menu-item-left {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.menu-icon {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.menu-emoji {
+  font-size: 28rpx;
+}
+
+.menu-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.menu-title {
+  font-size: 30rpx;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.menu-desc {
+  font-size: 22rpx;
+  color: var(--text-sec);
+}
+
+.menu-item-right {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.menu-version {
+  font-size: 24rpx;
+  color: var(--text-sec);
+}
+
+.menu-value {
+  font-size: 24rpx;
+  color: var(--text-sec);
+}
+
+.menu-divider {
+  height: 1rpx;
+  background: var(--border);
+  margin: 0 24rpx;
+}
+
+/* ===== Buttons ===== */
+.btn-wrap {
+  padding: 16rpx 40rpx 24rpx;
+}
+
+.save-btn {
+  background: var(--brand) !important;
+  border-color: var(--brand) !important;
+  height: 96rpx !important;
+  line-height: 96rpx !important;
+  font-size: 32rpx !important;
+  font-weight: 600 !important;
+  box-shadow: 0 6rpx 24rpx rgba(224, 122, 95, 0.3) !important;
+}
+
+/* ===== Logout ===== */
+.logout-wrap {
+  padding: 24rpx 40rpx;
+}
+
+.logout-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  background: var(--surface);
+  border-radius: 24rpx;
+  padding: 28rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+}
+
+.logout-btn text {
+  font-size: 30rpx;
+  color: var(--text-sec);
+}
+
+/* ===== Bottom Safe ===== */
+.bottom-safe {
+  height: 40rpx;
+}

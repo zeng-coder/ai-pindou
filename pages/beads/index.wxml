@@ -1,0 +1,63 @@
+<view class="page">
+  <van-nav-bar title="拼豆商城" fixed placeholder />
+
+  <!-- Search -->
+  <view class="search-wrap">
+    <van-search
+      value="{{keyword}}"
+      placeholder="搜索豆子商品..."
+      shape="round"
+      background="#F0EBE7"
+      bind:search="onSearch"
+    />
+  </view>
+
+  <!-- Category Bar -->
+  <scroll-view scroll-x class="cat-scroll">
+    <view class="cat-list">
+      <view
+        wx:for="{{categories}}"
+        wx:key="id"
+        class="cat-item {{currentCat === item.id ? 'active' : ''}}"
+        bindtap="onSelectCat"
+        data-id="{{item.id}}"
+      >{{item.name}}</view>
+    </view>
+  </scroll-view>
+
+  <!-- Product Grid -->
+  <scroll-view scroll-y class="product-list">
+    <view class="product-grid">
+      <view
+        wx:for="{{products}}"
+        wx:key="id"
+        class="product-card"
+        bindtap="onProductTap"
+        data-id="{{item.id}}"
+      >
+        <!-- Cover -->
+        <view class="prod-cover">
+          <text class="prod-letter">{{item.coverLetter}}</text>
+          <van-tag wx:if="{{item.tag}}" class="prod-tag" type="warning" size="small" round>{{item.tag}}</van-tag>
+        </view>
+
+        <!-- Info -->
+        <view class="prod-info">
+          <text class="prod-name">{{item.name}}</text>
+          <text class="prod-desc">{{item.desc}}</text>
+          <view class="prod-row">
+            <text class="prod-price">¥{{item.price}}</text>
+            <text wx:if="{{item.unit}}" class="prod-unit">/{{item.unit}}</text>
+            <view class="prod-cart" catchtap="onAddCart" data-id="{{item.id}}">
+              <van-icon name="shopping-cart-o" size="32rpx" color="#E07A5F" />
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="list-footer">
+      <text class="end-text">— 没有更多了 —</text>
+    </view>
+  </scroll-view>
+</view>

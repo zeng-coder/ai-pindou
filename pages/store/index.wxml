@@ -1,0 +1,197 @@
+<view class="page">
+  <!-- Store Nav Bar -->
+  <view class="store-nav-bar">
+    <view class="nav-left">
+      <text class="nav-icon">🛒</text>
+      <text class="nav-title">拼豆商城</text>
+    </view>
+    <view class="store-selector-btn" bindtap="onTapStoreSelector">
+      <text class="store-selector-icon">🏪</text>
+      <text class="store-selector-name">{{currentStoreName || '选择门店'}}</text>
+      <text class="store-selector-arrow">▾</text>
+    </view>
+  </view>
+
+  <!-- Empty State (no store selected) -->
+  <view class="empty-page" wx:if="{{noStoreSelected && hotProducts.length === 0 && products.length === 0}}">
+    <view class="empty-illustration">
+      <view class="empty-circle circle-1"></view>
+      <view class="empty-circle circle-2"></view>
+      <view class="empty-circle circle-3"></view>
+      <text class="empty-emoji">🏪</text>
+      <text class="empty-sparkle sparkle-1">✨</text>
+      <text class="empty-sparkle sparkle-2">💫</text>
+      <text class="empty-sparkle sparkle-3">⭐</text>
+    </view>
+    <text class="empty-title">开启你的拼豆之旅</text>
+    <text class="empty-desc">请先选择一家门店，探索专属拼豆图案与材料包</text>
+    <view class="empty-btn" bindtap="onTapStoreSelector">
+      <text class="empty-btn-icon">📍</text>
+      <text class="empty-btn-text">选择门店</text>
+    </view>
+    <view class="empty-features">
+      <view class="feature-item">
+        <text class="feature-icon">🎨</text>
+        <text class="feature-text">AI图案定制</text>
+      </view>
+      <view class="feature-item">
+        <text class="feature-icon">📦</text>
+        <text class="feature-text">优质材料包</text>
+      </view>
+      <view class="feature-item">
+        <text class="feature-icon">🚀</text>
+        <text class="feature-text">快速发货</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Main Content (shown when store selected) -->
+  <block wx:else>
+    <!-- Search Bar -->
+    <view class="search-bar">
+      <view class="search-box">
+        <text class="search-icon">🔍</text>
+        <input class="search-input" type="text" placeholder="搜索商品..." placeholder-class="placeholder" />
+        <view class="search-divider"></view>
+        <text class="search-filter-icon">⚙</text>
+      </view>
+    </view>
+
+    <!-- Category Tabs -->
+    <scroll-view class="category-tabs" scroll-x enable-flex>
+      <view class="tab {{currentCate === 'all' ? 'active' : ''}}" bindtap="switchCate" data-cate="all">
+        <text class="tab-emoji">🌟</text>
+        <text class="tab-text">全部</text>
+      </view>
+      <view class="tab {{currentCate === 'pattern' ? 'active' : ''}}" bindtap="switchCate" data-cate="pattern">
+        <text class="tab-emoji">🎨</text>
+        <text class="tab-text">图案定制</text>
+      </view>
+      <view class="tab {{currentCate === 'materials' ? 'active' : ''}}" bindtap="switchCate" data-cate="materials">
+        <text class="tab-emoji">📦</text>
+        <text class="tab-text">材料包</text>
+      </view>
+      <view class="tab {{currentCate === 'tools' ? 'active' : ''}}" bindtap="switchCate" data-cate="tools">
+        <text class="tab-emoji">🔧</text>
+        <text class="tab-text">工具</text>
+      </view>
+      <view class="tab {{currentCate === 'service' ? 'active' : ''}}" bindtap="switchCate" data-cate="service">
+        <text class="tab-emoji">💫</text>
+        <text class="tab-text">服务</text>
+      </view>
+    </scroll-view>
+
+    <!-- Scrollable Content -->
+    <scroll-view class="page-scroll" scroll-y enable-flex>
+      <!-- Banner -->
+      <view class="banner">
+        <swiper class="banner-swiper" indicator-dots autoplay circular>
+          <swiper-item wx:for="{{banners}}" wx:key="index">
+            <view class="banner-item" style="background: linear-gradient(135deg, {{item.color1}}, {{item.color2}});">
+              <view class="banner-glow"></view>
+              <view class="banner-dots"></view>
+              <view class="banner-content">
+                <text class="banner-title">{{item.title}}</text>
+                <text class="banner-sub">{{item.subtitle}}</text>
+                <view class="banner-btn">
+                  <text>{{item.btn}}</text>
+                  <text class="banner-btn-arrow">→</text>
+                </view>
+              </view>
+              <text class="banner-icon">{{item.icon}}</text>
+            </view>
+          </swiper-item>
+        </swiper>
+      </view>
+
+      <!-- Hot Products -->
+      <view class="section" wx:if="{{hotProducts.length > 0}}">
+        <view class="section-header">
+          <view class="section-title-row">
+            <view class="section-accent"></view>
+            <text class="section-title">热门推荐</text>
+            <text class="section-badge">HOT</text>
+          </view>
+          <view class="section-more" bindtap="viewMore">
+            <text>更多</text>
+            <text class="arrow">→</text>
+          </view>
+        </view>
+        <scroll-view class="product-scroll" scroll-x enable-flex>
+          <view class="hot-card" wx:for="{{hotProducts}}" wx:key="id" bindtap="goDetail" data-id="{{item.id}}">
+            <view class="hot-cover" style="background: linear-gradient(145deg, {{item.color1}}, {{item.color2}});">
+              <view class="hot-cover-shine"></view>
+              <text class="hot-letter">{{item.letter}}</text>
+              <view class="hot-tag" wx:if="{{item.tag}}">
+                <text>{{item.tag}}</text>
+              </view>
+            </view>
+            <view class="hot-info">
+              <text class="hot-name">{{item.name}}</text>
+              <view class="hot-meta">
+                <text class="hot-price">¥{{item.price}}</text>
+                <text class="hot-sales">🔥 {{item.sales}}</text>
+              </view>
+            </view>
+          </view>
+        </scroll-view>
+      </view>
+
+      <!-- All Products Grid -->
+      <view class="section">
+        <view class="section-header">
+          <view class="section-title-row">
+            <view class="section-accent"></view>
+            <text class="section-title">全部商品</text>
+          </view>
+          <view class="filter-btn" bindtap="toggleFilter">
+            <text class="filter-icon">⊿</text>
+            <text>筛选</text>
+          </view>
+        </view>
+
+        <!-- Products Grid -->
+        <view class="product-grid" wx:if="{{products.length > 0}}">
+          <view class="grid-item" wx:for="{{products}}" wx:key="id" bindtap="goDetail" data-id="{{item.id}}">
+            <view class="grid-cover" style="background: linear-gradient(145deg, {{item.color1}}, {{item.color2}});">
+              <view class="grid-cover-shine"></view>
+              <text class="grid-letter">{{item.letter}}</text>
+              <view class="grid-tag" wx:if="{{item.tag}}">
+                <text>{{item.tag}}</text>
+              </view>
+            </view>
+            <view class="grid-info">
+              <text class="grid-name">{{item.name}}</text>
+              <text class="grid-desc" wx:if="{{item.desc}}">{{item.desc}}</text>
+              <view class="grid-bottom">
+                <view class="grid-price-row">
+                  <text class="grid-price">¥{{item.price}}</text>
+                  <text class="grid-original" wx:if="{{item.originalPrice}}">¥{{item.originalPrice}}</text>
+                </view>
+                <text class="grid-sales">{{item.sales}}人已购</text>
+              </view>
+            </view>
+          </view>
+        </view>
+
+        <!-- Products Empty State -->
+        <view class="products-empty" wx:if="{{products.length === 0 && !noStoreSelected}}">
+          <text class="products-empty-icon">📭</text>
+          <text class="products-empty-text">该分类暂无商品</text>
+          <text class="products-empty-hint">看看其他分类吧</text>
+        </view>
+      </view>
+
+      <!-- Bottom Safe Area -->
+      <view class="bottom-safe"></view>
+    </scroll-view>
+  </block>
+
+  <!-- Store Selector Component -->
+  <store-selector
+    visible="{{storeSelectorVisible}}"
+    currentStoreId="{{currentStoreId}}"
+    bind:select="onStoreSelect"
+    bind:close="onStoreSelectorClose"
+  />
+</view>

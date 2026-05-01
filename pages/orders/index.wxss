@@ -17,7 +17,7 @@ page {
 
 .order-card {
   background: var(--surface);
-  border-radius: var(--radius-md);
+  border-radius: 24rpx;
   padding: 32rpx;
   margin-bottom: 20rpx;
   box-shadow: 0 2rpx 16rpx rgba(45, 45, 45, 0.05);
@@ -44,7 +44,7 @@ page {
 .order-thumb {
   width: 96rpx;
   height: 96rpx;
-  border-radius: var(--radius-sm);
+  border-radius: 16rpx;
   background: var(--brand-pale);
   display: flex;
   align-items: center;
@@ -94,4 +94,3 @@ page {
   font-size: 28rpx;
   color: var(--text-sec);
 }
-

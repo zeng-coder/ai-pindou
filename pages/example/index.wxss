@@ -190,7 +190,7 @@ page {
 .modal-input { margin-bottom: 12px; border: 1px solid #eee; padding: 8px; border-radius: 4px; width: 100%; }
 .modal-actions { display: flex; justify-content: flex-end; gap: 12px; }
 
-/* AI助手相关样式 */
+/* AI Assistant Styles */
 .notice-box {
   background: linear-gradient(135deg, #fff8e6 0%, #fff3d9 100%);
   border-left: 4rpx solid #ff9800;
@@ -319,7 +319,7 @@ page {
   margin-bottom: 12rpx;
 }
 
-/* 带示例的功能项 */
+/* Feature Item with Examples */
 .feature-item-with-examples {
   margin-bottom: 20rpx;
   padding: 20rpx;

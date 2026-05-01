@@ -1,0 +1,144 @@
+<view class="page">
+  <!-- Search Header -->
+  <view class="search-header">
+    <view class="search-box">
+      <text class="search-icon">🔍</text>
+      <input
+        class="search-input"
+        type="text"
+        placeholder="搜索作品、作者..."
+        placeholder-class="search-placeholder"
+        value="{{keyword}}"
+        bindinput="onSearchInput"
+        bindconfirm="onSearchSubmit"
+      />
+    </view>
+  </view>
+
+  <!-- Tab Bar -->
+  <view class="tab-bar">
+    <view class="tab-item {{currentTab === 'recommend' ? 'active' : ''}}" bindtap="onSwitchTab" data-tab="recommend">
+      <text class="tab-label">推荐</text>
+      <view class="tab-line" wx:if="{{currentTab === 'recommend'}}"></view>
+    </view>
+    <view class="tab-item {{currentTab === 'latest' ? 'active' : ''}}" bindtap="onSwitchTab" data-tab="latest">
+      <text class="tab-label">最新</text>
+      <view class="tab-line" wx:if="{{currentTab === 'latest'}}"></view>
+    </view>
+    <view class="tab-item {{currentTab === 'follow' ? 'active' : ''}}" bindtap="onSwitchTab" data-tab="follow">
+      <text class="tab-label">关注</text>
+      <view class="tab-line" wx:if="{{currentTab === 'follow'}}"></view>
+    </view>
+  </view>
+
+  <!-- Scrollable Content -->
+  <scroll-view class="content-scroll" scroll-y enable-flex>
+    <!-- Content -->
+    <view class="content">
+      <view class="column left">
+        <view class="item" wx:for="{{leftColumn}}" wx:key="id" bindtap="onItemTap" data-id="{{item._id || item.id}}">
+          <image class="cover-img" src="{{item.cover}}" mode="widthFix" />
+          <view class="item-info">
+            <text class="item-title">{{item.title}}</text>
+            <view class="item-bottom">
+              <view class="user-info">
+                <image class="avatar-img" src="{{item.authorAvatar || item.avatar}}" mode="aspectFill" />
+                <text class="user-name">{{item.authorName || item.author}}</text>
+              </view>
+              <text class="like-count">❤️ {{item.likes || 0}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="column right">
+        <view class="item" wx:for="{{rightColumn}}" wx:key="id" bindtap="onItemTap" data-id="{{item._id || item.id}}">
+          <image class="cover-img" src="{{item.cover}}" mode="widthFix" />
+          <view class="item-info">
+            <text class="item-title">{{item.title}}</text>
+            <view class="item-bottom">
+              <view class="user-info">
+                <image class="avatar-img" src="{{item.authorAvatar || item.avatar}}" mode="aspectFill" />
+                <text class="user-name">{{item.authorName || item.author}}</text>
+              </view>
+              <text class="like-count">❤️ {{item.likes || 0}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- Bottom Safe Area -->
+    <view class="bottom-safe"></view>
+  </scroll-view>
+
+  <!-- FAB -->
+  <view class="fab" bindtap="onPublish">
+    <text class="fab-icon">+</text>
+  </view>
+
+  <!-- Publish Sheet -->
+  <van-popup show="{{publishSheet}}" position="bottom" round bind:close="onClosePublish">
+    <view class="publish-popup">
+      <view class="popup-header">
+        <text class="popup-title">发布作品</text>
+        <view class="popup-close" bindtap="onClosePublish">
+          <van-icon name="cross" size="40rpx" color="#666" />
+        </view>
+      </view>
+
+      <view class="popup-form">
+        <!-- Cover -->
+        <view class="form-item">
+          <text class="form-label">作品封面</text>
+          <view class="cover-picker" bindtap="onChooseCover">
+            <image wx:if="{{pubForm.cover}}" class="cover-preview" src="{{pubForm.cover}}" mode="aspectFill" />
+            <view wx:else class="cover-placeholder">
+              <van-icon name="photograph" size="60rpx" color="#CCC" />
+              <text>点击上传封面</text>
+            </view>
+          </view>
+        </view>
+
+        <!-- Title -->
+        <view class="form-item">
+          <text class="form-label">作品标题</text>
+          <input
+            class="form-input"
+            type="text"
+            maxlength="30"
+            placeholder="给作品起个名字"
+            placeholder-class="input-placeholder"
+            value="{{pubForm.title}}"
+            bindinput="onPubTitleInput"
+          />
+        </view>
+
+        <!-- Description -->
+        <view class="form-item">
+          <text class="form-label">作品描述</text>
+          <textarea
+            class="form-textarea"
+            maxlength="200"
+            placeholder="介绍一下你的作品..."
+            placeholder-class="input-placeholder"
+            value="{{pubForm.desc}}"
+            bindinput="onPubDescInput"
+          />
+        </view>
+      </view>
+
+      <view class="popup-footer">
+        <van-button
+          type="primary"
+          round
+          block
+          loading="{{pubLoading}}"
+          disabled="{{pubLoading}}"
+          custom-class="publish-btn"
+          bind:click="onSubmitPublish"
+        >发布作品</van-button>
+      </view>
+    </view>
+  </van-popup>
+</view>

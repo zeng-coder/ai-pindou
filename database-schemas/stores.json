@@ -1,0 +1,89 @@
+{
+  "collectionName": "stores",
+  "schema": {
+    "bsonType": "object",
+    "required": ["bossOpenid", "name"],
+    "permission": {
+      "read": true,
+      "create": "doc.bossOpenid == auth.openid",
+      "update": "doc.bossOpenid == auth.openid",
+      "delete": "doc.bossOpenid == auth.openid"
+    },
+    "properties": {
+      "bossOpenid": {
+        "bsonType": "string",
+        "label": "老板openid"
+      },
+      "name": {
+        "bsonType": "string",
+        "label": "门店名称"
+      },
+      "desc": {
+        "bsonType": "string",
+        "label": "门店描述"
+      },
+      "avatar": {
+        "bsonType": "string",
+        "label": "门店头像"
+      },
+      "location": {
+        "bsonType": "object",
+        "label": "地理位置",
+        "properties": {
+          "type": {
+            "bsonType": "string",
+            "description": "GeoJSON类型，固定为Point"
+          },
+          "coordinates": {
+            "bsonType": "array",
+            "description": "经纬度坐标 [longitude, latitude]"
+          }
+        }
+      },
+      "address": {
+        "bsonType": "string",
+        "label": "门店地址"
+      },
+      "city": {
+        "bsonType": "string",
+        "label": "所属城市"
+      },
+      "phone": {
+        "bsonType": "string",
+        "label": "联系电话"
+      },
+      "status": {
+        "bsonType": "string",
+        "label": "门店状态",
+        "description": "active-营业中, closed-已歇业",
+        "enum": ["active", "closed"]
+      },
+      "createTime": {
+        "bsonType": "timestamp",
+        "label": "创建时间"
+      }
+    }
+  },
+  "indexes": [
+    {
+      "name": "location_2dsphere",
+      "indexType": "2dsphere",
+      "path": "location"
+    },
+    {
+      "name": "bossOpenid",
+      "indexType": "1",
+      "path": "bossOpenid"
+    },
+    {
+      "name": "status",
+      "indexType": "1",
+      "path": "status"
+    },
+    {
+      "name": "city",
+      "indexType": "1",
+      "path": "city"
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "collectionName": "goods",
+  "schema": {
+    "bsonType": "object",
+    "required": ["storeId", "bossOpenid", "name", "price"],
+    "permission": {
+      "read": true,
+      "create": "doc.bossOpenid == auth.openid",
+      "update": "doc.bossOpenid == auth.openid",
+      "delete": "doc.bossOpenid == auth.openid"
+    },
+    "properties": {
+      "storeId": {
+        "bsonType": "string",
+        "label": "所属门店ID"
+      },
+      "bossOpenid": {
+        "bsonType": "string",
+        "label": "老板openid"
+      },
+      "name": {
+        "bsonType": "string",
+        "label": "商品名称"
+      },
+      "desc": {
+        "bsonType": "string",
+        "label": "商品描述"
+      },
+      "cover": {
+        "bsonType": "string",
+        "label": "商品封面"
+      },
+      "price": {
+        "bsonType": "double",
+        "label": "商品价格"
+      },
+      "originalPrice": {
+        "bsonType": "double",
+        "label": "原价"
+      },
+      "category": {
+        "bsonType": "string",
+        "label": "商品分类",
+        "description": "pattern-图案定制, materials-材料包, tools-工具, service-服务",
+        "enum": ["pattern", "materials", "tools", "service"]
+      },
+      "tags": {
+        "bsonType": "array",
+        "label": "标签"
+      },
+      "stock": {
+        "bsonType": "int",
+        "label": "库存"
+      },
+      "sales": {
+        "bsonType": "int",
+        "label": "销量"
+      },
+      "status": {
+        "bsonType": "string",
+        "label": "商品状态",
+        "description": "online-上架, offline-下架, deleted-已删除",
+        "enum": ["online", "offline", "deleted"]
+      },
+      "createTime": {
+        "bsonType": "timestamp",
+        "label": "创建时间"
+      },
+      "updateTime": {
+        "bsonType": "timestamp",
+        "label": "更新时间"
+      }
+    }
+  },
+  "indexes": [
+    {
+      "name": "storeId_status",
+      "indexType": "1",
+      "path": "storeId"
+    },
+    {
+      "name": "storeId_status_idx",
+      "indexType": "1",
+      "path": "status"
+    },
+    {
+      "name": "bossOpenid",
+      "indexType": "1",
+      "path": "bossOpenid"
+    },
+    {
+      "name": "category",
+      "indexType": "1",
+      "path": "category"
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+page {
+  --brand: #E07A5F;
+  --brand-pale: #FDF2EF;
+  --bg: #FAF8F5;
+  --surface: #FFFFFF;
+  --text: #2D2D2D;
+  --text-sec: #8C8C8C;
+  --border: #F0EBE7;
+  background: var(--bg);
+}
+
+.page { min-height: 100vh; background: var(--bg); }
+
+/* ===== Search ===== */
+.search-wrap {
+  background: var(--surface);
+  padding: 20rpx 32rpx 0;
+}
+
+/* ===== Category ===== */
+.cat-scroll {
+  white-space: nowrap;
+  background: var(--surface);
+  border-bottom: 1rpx solid var(--border);
+  padding: 0 32rpx;
+}
+
+.cat-list {
+  display: inline-flex;
+  gap: 0;
+  padding: 16rpx 0;
+}
+
+.cat-item {
+  display: inline-block;
+  padding: 12rpx 32rpx;
+  font-size: 28rpx;
+  color: var(--text-sec);
+  border-radius: 30rpx;
+  margin-right: 16rpx;
+  white-space: nowrap;
+}
+
+.cat-item.active {
+  background: var(--brand);
+  color: #fff;
+  font-weight: 600;
+}
+
+/* ===== Product Grid ===== */
+.product-list {
+  height: calc(100vh - 300rpx);
+  padding: 24rpx 32rpx;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24rpx;
+}
+
+.product-card {
+  background: var(--surface);
+  border-radius: 24rpx;
+  overflow: hidden;
+  box-shadow: 0 2rpx 16rpx rgba(0,0,0,0.04);
+}
+
+.prod-cover {
+  width: 100%;
+  aspect-ratio: 1;
+  background: var(--brand-pale);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.prod-letter {
+  font-size: 80rpx;
+  font-weight: 700;
+  color: var(--brand);
+}
+
+.prod-tag {
+  position: absolute;
+  top: 12rpx;
+  left: 12rpx;
+}
+
+.prod-info {
+  padding: 20rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.prod-name {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--text);
+  display: block;
+}
+
+.prod-desc {
+  font-size: 22rpx;
+  color: var(--text-sec);
+  display: block;
+}
+
+.prod-row {
+  display: flex;
+  align-items: center;
+  margin-top: 8rpx;
+}
+
+.prod-price {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: var(--brand);
+}
+
+.prod-unit {
+  font-size: 22rpx;
+  color: var(--text-sec);
+}
+
+.prod-cart {
+  margin-left: auto;
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  background: var(--brand-pale);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ===== Footer ===== */
+.list-footer {
+  text-align: center;
+  padding: 32rpx 0;
+}
+
+.end-text {
+  font-size: 24rpx;
+  color: var(--text-sec);
+}

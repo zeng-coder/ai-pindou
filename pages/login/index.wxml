@@ -4,55 +4,89 @@
     <view class="brand-icon">
       <text class="brand-mark">豆</text>
     </view>
-    <text class="brand-name">拼豆加盟 SaaS</text>
-    <text class="brand-slogan">一个账号，多重角色体验</text>
+    <text class="brand-name">莫愁拼豆</text>
+    <text class="brand-slogan">开启创意拼豆之旅</text>
   </view>
 
-  <!-- Login Card -->
-  <view class="login-card">
-    <!-- WeChat Login Button -->
-    <button
-      class="wechat-btn"
-      open-type="getUserInfo"
-      bindgetuserinfo="onWechatLogin"
-      disabled="{{loading}}"
+  <!-- Login Tabs -->
+  <view class="login-tabs">
+    <view
+      class="login-tab {{currentTab === 'wechat' ? 'active' : ''}}"
+      bindtap="onSwitchTab"
+      data-tab="wechat"
     >
-      <text class="wechat-text">微信一键登录</text>
-    </button>
+      <text class="tab-icon">💬</text>
+      <text class="tab-text">微信登录</text>
+    </view>
+    <view
+      class="login-tab {{currentTab === 'phone' ? 'active' : ''}}"
+      bindtap="onSwitchTab"
+      data-tab="phone"
+    >
+      <text class="tab-icon">📱</text>
+      <text class="tab-text">手机登录</text>
+    </view>
+  </view>
 
-    <!-- Description -->
-    <view class="login-desc">
-      <text class="desc-text">登录即表示同意</text>
-      <text class="link-text">《用户协议》</text>
-      <text class="desc-text">和</text>
-      <text class="link-text">《隐私政策》</text>
+  <!-- Login Forms -->
+  <view class="login-form">
+    <!-- 微信一键登录 -->
+    <view class="form-panel" wx:if="{{currentTab === 'wechat'}}">
+      <button
+        class="wechat-btn"
+        bindtap="onWechatLogin"
+        disabled="{{loading}}"
+      >
+        <view class="wechat-icon-wrap">
+          <text class="wechat-icon">V</text>
+        </view>
+        <text class="wechat-text">微信一键登录</text>
+      </button>
+      <view class="login-tip">
+        <text>登录后完善您的个人资料</text>
+      </view>
     </view>
 
-    <!-- Divider -->
-    <view class="divider">
-      <view class="divider-line"></view>
-      <text class="divider-text">或</text>
-      <view class="divider-line"></view>
-    </view>
+    <!-- 微信手机号快速登录 -->
+    <view class="form-panel" wx:if="{{currentTab === 'phone'}}">
+      <view class="phone-login-container">
+        <view class="phone-icon-wrap">
+          <text class="phone-icon">📱</text>
+        </view>
+        <text class="phone-tip">一键获取微信绑定的手机号</text>
+        <text class="phone-desc">无需输入，自动获取，方便快捷</text>
+      </view>
 
-    <!-- Quick Guest Login -->
-    <van-button plain round block custom-class="guest-btn" bind:click="onQuick">
-      快速体验（游客）
-    </van-button>
-
-    <!-- Role Info -->
-    <view class="role-tip">
-      <text class="role-tip-text">登录后默认为</text>
-      <text class="role-highlight">顾客</text>
-      <text class="role-tip-text">角色</text>
+      <!-- 微信手机号快速验证按钮 -->
+      <button
+        class="phone-btn"
+        open-type="getPhoneNumber"
+        bindgetphonenumber="onGetPhoneNumber"
+        disabled="{{loading}}"
+      >
+        <van-loading wx:if="{{loading}}" color="#fff" size="36rpx" />
+        <text wx:else>微信手机号快速登录</text>
+      </button>
     </view>
-    <view class="role-tip sub">
-      <text class="role-tip-text">如需成为商家或员工，请联系管理员在后台设置</text>
+  </view>
+
+  <!-- Agreement -->
+  <view class="agreement">
+    <view class="checkbox-wrap" bindtap="onToggleAgreement">
+      <view class="checkbox {{agreed ? 'checked' : ''}}">
+        <van-icon wx:if="{{agreed}}" name="success" size="24rpx" color="#fff" />
+      </view>
+      <text class="agreement-text">我已阅读并同意</text>
+    </view>
+    <view class="agreement-links">
+      <text class="link" bindtap="onUserAgreement">《用户协议》</text>
+      <text class="link-sep">和</text>
+      <text class="link" bindtap="onPrivacyPolicy">《隐私政策》</text>
     </view>
   </view>
 
   <!-- Loading Overlay -->
-  <van-overlay show="{{loading}}" z-index="100">
+  <van-overlay show="{{loading}}" z-index="300">
     <view class="loading-wrap">
       <van-loading type="spinner" color="#E07A5F" size="60rpx" />
       <text class="loading-text">{{loadingText}}</text>

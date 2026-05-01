@@ -1,7 +1,7 @@
 {
   "pages": [
-    "pages/index/index",
     "pages/home/index",
+    "pages/index/index",
     "pages/orders/index",
     "pages/tasks/index",
     "pages/mine/index",
@@ -11,7 +11,14 @@
     "pages/order-detail/index",
     "pages/staff/index",
     "pages/stats/index",
-    "pages/settings/index"
+    "pages/settings/index",
+    "pages/works/index",
+    "pages/work-detail/index",
+    "pages/store/index",
+    "pages/goods-detail/index",
+    "pages/beads/index",
+    "pages/my-collect/index",
+    "pages/goods-manage/index"
   ],
   "tabBar": {
     "color": "#999999",
@@ -26,14 +33,14 @@
         "selectedIconPath": "assets/icons/home-active.png"
       },
       {
-        "pagePath": "pages/orders/index",
-        "text": "订单",
+        "pagePath": "pages/works/index",
+        "text": "创意工坊",
         "iconPath": "assets/icons/orders.png",
         "selectedIconPath": "assets/icons/orders-active.png"
       },
       {
-        "pagePath": "pages/tasks/index",
-        "text": "任务",
+        "pagePath": "pages/store/index",
+        "text": "拼豆商城",
         "iconPath": "assets/icons/tasks.png",
         "selectedIconPath": "assets/icons/tasks-active.png"
       },
@@ -62,13 +69,17 @@
     "van-search": "/miniprogram_npm/vant-weapp/search/index",
     "van-info": "/miniprogram_npm/vant-weapp/info/index",
     "van-badge": "/miniprogram_npm/vant-weapp/badge/index",
-    "van-badge-group": "/miniprogram_npm/vant-weapp/badge-group/index"
+    "van-badge-group": "/miniprogram_npm/vant-weapp/badge-group/index",
+    "van-popup": "/miniprogram_npm/vant-weapp/popup/index",
+    "van-overlay": "/miniprogram_npm/vant-weapp/overlay/index",
+    "van-action-sheet": "/miniprogram_npm/vant-weapp/action-sheet/index",
+    "store-selector": "/components/store-selector/index"
   },
   "style": "v2",
   "window": {
     "backgroundTextStyle": "light",
     "navigationBarBackgroundColor": "#FAF8F5",
-    "navigationBarTitleText": "拼豆SaaS",
+    "navigationBarTitleText": "莫愁拼豆",
     "navigationBarTextStyle": "black"
   },
   "permission": {

@@ -1,0 +1,9 @@
+{
+  "name": "adminService",
+  "version": "1.0.0",
+  "description": "管理后台云函数 - 门店管理、商品管理、员工管理、订单管理、财务报表",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

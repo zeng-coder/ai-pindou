@@ -1,0 +1,78 @@
+{
+  "envId": "cloud1-d1gjep4vzdcd45ab9",
+  "functionRoot": "cloudfunctions",
+  "framework": {
+    "plugins": {
+      "app": {
+        "inputs": {
+          "include": ["web/**"],
+          "ignore": []
+        }
+      }
+    }
+  },
+  "hosting": {
+    "web": [
+      "web"
+    ]
+  },
+  "functions": [
+    {
+      "name": "authService",
+      "handler": "index.main",
+      "runtime": "Nodejs18.15",
+      "timeout": 10,
+      "memorySize": 256,
+      "installDependency": true,
+      "runInAdminContext": true
+    },
+    {
+      "name": "staffService",
+      "handler": "index.main",
+      "runtime": "Nodejs18.15",
+      "timeout": 10,
+      "memorySize": 256,
+      "installDependency": true
+    },
+    {
+      "name": "aiService",
+      "handler": "index.main",
+      "runtime": "Nodejs18.15",
+      "timeout": 30,
+      "memorySize": 512,
+      "installDependency": true
+    },
+    {
+      "name": "orderService",
+      "handler": "index.main",
+      "runtime": "Nodejs18.15",
+      "timeout": 10,
+      "memorySize": 256,
+      "installDependency": true
+    },
+    {
+      "name": "baseService",
+      "handler": "index.main",
+      "runtime": "Nodejs18.15",
+      "timeout": 10,
+      "memorySize": 256,
+      "installDependency": true
+    },
+    {
+      "name": "initDb",
+      "handler": "index.main",
+      "runtime": "Nodejs18.15",
+      "timeout": 60,
+      "memorySize": 256,
+      "installDependency": true
+    },
+    {
+      "name": "createCollection",
+      "handler": "index.main",
+      "runtime": "Nodejs18.15",
+      "timeout": 10,
+      "memorySize": 256,
+      "installDependency": true
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "usingComponents": {
+    "van-nav-bar": "/miniprogram_npm/vant-weapp/nav-bar/index",
+    "van-icon": "/miniprogram_npm/vant-weapp/icon/index",
+    "van-loading": "/miniprogram_npm/vant-weapp/loading/index"
+  },
+  "navigationBarTitleText": "我的收藏"
+}

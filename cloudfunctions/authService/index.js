@@ -40,6 +40,37 @@ const ROLE_PERMISSIONS = {
   admin: 3,
 };
 
+// ============================================================
+// 微信手机号解密（使用 Node.js 内置 crypto）
+// ============================================================
+const crypto = require('crypto');
+
+function pkcs7Decode(buffer) {
+  const pad = buffer[buffer.length - 1];
+  if (pad < 1 || pad > 32) return buffer;
+  return buffer.slice(0, buffer.length - pad);
+}
+
+function decryptData(appId, sessionKey, encryptedData, iv) {
+  const sessionKeyBuf = Buffer.from(sessionKey, 'base64');
+  const encryptedDataBuf = Buffer.from(encryptedData, 'base64');
+  const ivBuf = Buffer.from(iv, 'base64');
+
+  const decipher = crypto.createDecipheriv('aes-128-cbc', sessionKeyBuf, ivBuf);
+  decipher.setAutoPadding(false);
+
+  let decoded = Buffer.concat([decipher.update(encryptedDataBuf), decipher.final()]);
+  decoded = pkcs7Decode(decoded);
+
+  const decrypted = JSON.parse(decoded.toString('utf8'));
+
+  if (decrypted.watermark.appid !== appId) {
+    throw new Error('Illegal Buffer: appid mismatch');
+  }
+
+  return decrypted;
+}
+
 /**
  * 获取微信用户身份
  * @param {Object} event
@@ -128,7 +159,7 @@ async function resolveWechatUser(event) {
  * @param {string}   event.userId      - 调试模式标识（guest_ 开头）
  */
 async function login(event) {
-  const { code, nickName, avatarUrl, userId } = event;
+  const { code, nickName, avatarUrl, userId, phoneNumber } = event;
 
   // 第一步：获取 openid
   const wxResult = await resolveWechatUser(event);
@@ -152,12 +183,14 @@ async function login(event) {
           nickName: nickName || userRecord.nickName,
           avatarUrl: avatarUrl || userRecord.avatarUrl,
           lastLoginAt: db.serverDate(),
+          ...(phoneNumber && { phoneNumber }),
         },
       });
       userRecord = {
         ...userRecord,
         nickName: nickName || userRecord.nickName,
         avatarUrl: avatarUrl || userRecord.avatarUrl,
+        ...(phoneNumber && { phoneNumber }),
       };
     } else {
       // 新用户：创建记录，默认 customer
@@ -167,6 +200,7 @@ async function login(event) {
           unionid: unionid || null,
           nickName: nickName || '微信用户',
           avatarUrl: avatarUrl || '',
+          phoneNumber: phoneNumber || null,
           role: 'customer',  // 默认顾客
           ownerId: null,    // 尚未绑定加盟商
           ownerOpenId: null, // 绑定老板的 openid（用于小程序端查询）
@@ -182,6 +216,7 @@ async function login(event) {
         unionid,
         nickName: nickName || '微信用户',
         avatarUrl: avatarUrl || '',
+        phoneNumber: phoneNumber || null,
         role: 'customer',
         ownerId: null,
         ownerOpenId: null,
@@ -541,6 +576,377 @@ async function removeStaff(event) {
 }
 
 // ============================================================
+// bindPhone - 微信手机号解密并绑定（旧方式，用于兼容）
+// ============================================================
+async function bindPhone(event) {
+  const { code, encryptedData, iv } = event;
+
+  if (!code) {
+    return { code: 400, message: '缺少微信授权 code' };
+  }
+
+  const wxContext = cloud.getWXContext();
+  const appId = wxContext.APPID || '';
+  const appSecret = process.env.WX_APPSECRET || '';
+
+  if (!appSecret) {
+    return { code: 400, message: '未配置 WX_APPSECRET，无法解析手机号' };
+  }
+
+  try {
+    const res = await cloud.request({
+      url: `https://api.weixin.qq.com/sns/jscode2session?appid=${appId}&secret=${appSecret}&js_code=${code}&grant_type=authorization_code`,
+      method: 'GET',
+    });
+
+    if (res.status !== 200 || !res.data.session_key) {
+      return { code: 400, message: '微信接口异常，请重试' };
+    }
+
+    const sessionKey = res.data.session_key;
+
+    // 如果前端传了 encryptedData 和 iv，在服务端解密
+    if (encryptedData && iv) {
+      try {
+        const decrypted = decryptData(appId, sessionKey, encryptedData, iv);
+        return {
+          code: 0,
+          data: { phoneNumber: decrypted.phoneNumber },
+        };
+      } catch (decryptErr) {
+        console.error('[authService] 解密手机号失败:', decryptErr);
+        return { code: 400, message: '手机号解密失败，请重试' };
+      }
+    }
+
+    return {
+      code: 0,
+      data: { sessionKey, _note: '需要 encryptedData + iv' },
+    };
+  } catch (error) {
+    console.error('[authService] bindPhone 异常:', error);
+    return { code: 500, message: '解析手机号失败' };
+  }
+}
+
+// ============================================================
+// phoneQuickLogin - 微信手机号快速登录（新方式）
+// ============================================================
+async function phoneQuickLogin(event) {
+  const { code } = event;
+
+  if (!code) {
+    return { code: 400, message: '缺少微信授权 code', type: 'VALIDATION_ERROR' };
+  }
+
+  const wxContext = cloud.getWXContext();
+  const appId = wxContext.APPID || '';
+  const appSecret = process.env.WX_APPSECRET || '';
+
+  if (!appSecret) {
+    return { code: 400, message: '未配置 WX_APPSECRET，无法使用手机号登录', type: 'CONFIG_ERROR' };
+  }
+
+  try {
+    // 第一步：获取 access_token（建议生产环境缓存，这里简化处理）
+    const tokenRes = await cloud.request({
+      url: `https://api.weixin.qq.com/cgi-bin/token?grant_type=client_credential&appid=${appId}&secret=${appSecret}`,
+      method: 'GET',
+    });
+
+    if (tokenRes.status !== 200 || !tokenRes.data.access_token) {
+      console.error('[authService] 获取 access_token 失败:', tokenRes.data);
+      return { code: 500, message: '获取授权凭证失败', type: 'AUTH_ERROR' };
+    }
+
+    const accessToken = tokenRes.data.access_token;
+
+    // 第二步：使用动态令牌换取手机号
+    const phoneRes = await cloud.request({
+      url: `https://api.weixin.qq.com/wxa/business/getuserphonenumber?access_token=${accessToken}`,
+      method: 'POST',
+      header: { 'Content-Type': 'application/json' },
+      data: { code },
+    });
+
+    if (phoneRes.status !== 200) {
+      console.error('[authService] 获取手机号失败:', phoneRes.data);
+      return { code: 500, message: '获取手机号失败', type: 'AUTH_ERROR' };
+    }
+
+    const phoneData = phoneRes.data || {};
+
+    // 检查错误码
+    if (phoneData.errcode && phoneData.errcode !== 0) {
+      const errMsg = phoneData.errmsg || '获取手机号失败';
+      console.error('[authService] 微信返回错误:', phoneData);
+      return { code: phoneData.errcode, message: errMsg, type: 'WECHAT_ERROR' };
+    }
+
+    // 解析手机号
+    const phoneInfo = phoneData.phone_info;
+    if (!phoneInfo || !phoneInfo.phoneNumber) {
+      return { code: 400, message: '未获取到有效手机号', type: 'VALIDATION_ERROR' };
+    }
+
+    const phoneNumber = phoneInfo.phoneNumber;
+    const countryCode = phoneInfo.countryCode || '86';
+
+    // 第三步：通过手机号查询/创建用户
+    let userRecord;
+    try {
+      const existing = await db.collection('users')
+        .where({ phoneNumber })
+        .limit(1)
+        .get();
+
+      if (existing.data && existing.data.length > 0) {
+        // 已存在用户：更新登录时间
+        userRecord = existing.data[0];
+        await db.collection('users').doc(userRecord._id).update({
+          data: {
+            lastLoginAt: db.serverDate(),
+          },
+        });
+      } else {
+        // 新用户：创建记录，默认 customer
+        const addResult = await db.collection('users').add({
+          data: {
+            openid: null, // 手机号登录用户暂无 openid
+            phoneNumber: phoneNumber,
+            nickName: `用户${phoneNumber.slice(-4)}`, // 默认昵称
+            avatarUrl: '',
+            role: 'customer',
+            ownerId: null,
+            ownerOpenId: null,
+            status: 'active',
+            createdAt: db.serverDate(),
+            lastLoginAt: db.serverDate(),
+          },
+        });
+
+        userRecord = {
+          _id: addResult._id,
+          openid: null,
+          phoneNumber: phoneNumber,
+          nickName: `用户${phoneNumber.slice(-4)}`,
+          avatarUrl: '',
+          role: 'customer',
+          ownerId: null,
+          ownerOpenId: null,
+          status: 'active',
+        };
+      }
+    } catch (dbError) {
+      console.error('[authService] 数据库操作异常:', dbError);
+      return { code: 500, message: '数据库操作失败', type: 'DB_ERROR' };
+    }
+
+    return {
+      code: 0,
+      message: '登录成功',
+      data: {
+        userId: userRecord._id,
+        openid: userRecord.openid,
+        phoneNumber: userRecord.phoneNumber,
+        nickName: userRecord.nickName,
+        avatarUrl: userRecord.avatarUrl,
+        role: userRecord.role,
+        ownerId: userRecord.ownerId,
+        ownerOpenId: userRecord.ownerOpenId || null,
+        status: userRecord.status,
+      },
+    };
+  } catch (error) {
+    console.error('[authService] phoneQuickLogin 异常:', error);
+    return { code: 500, message: '登录失败', type: 'SERVER_ERROR' };
+  }
+}
+
+// ============================================================
+// updateProfile - 更新用户头像和昵称
+// ============================================================
+async function updateProfile(event) {
+  const { avatarUrl, nickName } = event;
+  const wxContext = cloud.getWXContext();
+  const openid = wxContext.OPENID;
+
+  if (!openid) {
+    return { code: 401, message: '无法获取用户身份，请重新登录', type: 'AUTH_ERROR' };
+  }
+
+  if (!nickName && !avatarUrl) {
+    return { code: 400, message: '至少需要提供昵称或头像之一', type: 'VALIDATION_ERROR' };
+  }
+
+  try {
+    const result = await db.collection('users')
+      .where({ openid })
+      .limit(1)
+      .get();
+
+    if (!result.data || result.data.length === 0) {
+      return { code: 404, message: '用户不存在', type: 'NOT_FOUND' };
+    }
+
+    const userId = result.data[0]._id;
+    const updateData = { updatedAt: db.serverDate() };
+    if (nickName) updateData.nickName = nickName;
+    if (avatarUrl) updateData.avatarUrl = avatarUrl;
+
+    await db.collection('users').doc(userId).update({ data: updateData });
+
+    return {
+      code: 0,
+      message: '更新成功',
+      data: { nickName, avatarUrl },
+    };
+  } catch (error) {
+    console.error('[authService] updateProfile 异常:', error);
+    return { code: 500, message: '更新失败', type: 'DB_ERROR' };
+  }
+}
+
+// ============================================================
+// getDashboardStats - Web 管理后台获取统计数据
+// ============================================================
+async function getDashboardStats(event) {
+  try {
+    // 统计用户总数
+    const usersResult = await db.collection('users').count();
+
+    // 统计商家数量
+    const ownersResult = await db.collection('users')
+      .where({ role: 'owner' })
+      .count();
+
+    // 统计员工数量
+    const staffResult = await db.collection('users')
+      .where({ role: 'staff' })
+      .count();
+
+    // 统计订单总数
+    const ordersResult = await db.collection('orders').count();
+
+    return {
+      code: 0,
+      message: 'success',
+      data: {
+        totalUsers: usersResult.total,
+        totalOwners: ownersResult.total,
+        totalStaff: staffResult.total,
+        totalOrders: ordersResult.total,
+      },
+    };
+  } catch (error) {
+    console.error('[authService] getDashboardStats 异常:', error);
+    return { code: 500, message: '获取统计数据失败', type: 'DB_ERROR' };
+  }
+}
+
+// ============================================================
+// getAllUsers - Web 管理后台获取用户列表
+// ============================================================
+async function getAllUsers(event) {
+  try {
+    const result = await db.collection('users')
+      .orderBy('createdAt', 'desc')
+      .limit(100)
+      .get();
+
+    return {
+      code: 0,
+      message: 'success',
+      data: result.data || [],
+    };
+  } catch (error) {
+    console.error('[authService] getAllUsers 异常:', error);
+    return { code: 500, message: '获取用户列表失败', type: 'DB_ERROR' };
+  }
+}
+
+// ============================================================
+// updateUserRoleById - Web 管理后台修改用户角色（按记录 ID）
+// ============================================================
+async function updateUserRoleById(event) {
+  const { userId, newRole } = event;
+
+  if (!userId || !newRole) {
+    return { code: 400, message: '缺少 userId 或 newRole', type: 'VALIDATION_ERROR' };
+  }
+
+  if (!VALID_ROLES.includes(newRole)) {
+    return { code: 400, message: `无效的角色值，可选: ${VALID_ROLES.join(' | ')}`, type: 'VALIDATION_ERROR' };
+  }
+
+  try {
+    const result = await db.collection('users').doc(userId).get();
+    if (!result.data) {
+      return { code: 404, message: '用户不存在', type: 'NOT_FOUND' };
+    }
+
+    const user = result.data;
+
+    // 更新角色
+    await db.collection('users').doc(userId).update({
+      data: {
+        role: newRole,
+        ownerId: newRole === 'customer' ? null : (user.ownerId || null),
+        updatedAt: db.serverDate(),
+      },
+    });
+
+    return {
+      code: 0,
+      message: '角色更新成功',
+      data: { userId, newRole, prevRole: user.role },
+    };
+  } catch (error) {
+    console.error('[authService] updateUserRoleById 异常:', error);
+    return { code: 500, message: '更新失败', type: 'DB_ERROR' };
+  }
+}
+
+// ============================================================
+// webLogin - Web 端账号密码登录（用于管理后台）
+// ============================================================
+const WEB_ADMIN_USERS = {
+  mochou: '200052800',  // 默认管理员
+};
+
+// Web 端登录（简单 token 机制）
+async function webLogin(event) {
+  const { account, password } = event;
+
+  if (!account || !password) {
+    return { code: 400, message: '请输入账号和密码', type: 'VALIDATION_ERROR' };
+  }
+
+  // 验证账号密码
+  if (!WEB_ADMIN_USERS[account] || WEB_ADMIN_USERS[account] !== password) {
+    return { code: 401, message: '账号或密码错误', type: 'AUTH_ERROR' };
+  }
+
+  // 生成简单 token
+  const token = Buffer.from(`${account}:${Date.now()}`).toString('base64');
+  const wxContext = cloud.getWXContext();
+  const envId = wxContext.APPID || 'unknown';
+
+  // 可选：存储 token 到数据库（这里简化处理）
+  return {
+    code: 0,
+    message: '登录成功',
+    data: {
+      token,
+      account,
+      name: '莫愁管理员',
+      role: 'admin',
+      envId,
+    },
+  };
+}
+
+// ============================================================
 // 入口
 // ============================================================
 exports.main = async (event, context) => {
@@ -560,6 +966,20 @@ exports.main = async (event, context) => {
         return await addStaff(event);
       case 'removeStaff':
         return await removeStaff(event);
+      case 'bindPhone':
+        return await bindPhone(event);
+      case 'phoneQuickLogin':
+        return await phoneQuickLogin(event);
+      case 'updateProfile':
+        return await updateProfile(event);
+      case 'webLogin':
+        return await webLogin(event);
+      case 'getDashboardStats':
+        return await getDashboardStats(event);
+      case 'getAllUsers':
+        return await getAllUsers(event);
+      case 'updateUserRoleById':
+        return await updateUserRoleById(event);
       default:
         return { code: 404, message: `未知操作: ${action}` };
     }

@@ -1,0 +1,41 @@
+<view class="page">
+  <van-nav-bar title="我的收藏" fixed placeholder />
+
+  <scroll-view scroll-y class="collect-list" refresher-enabled bindrefresherrefresh="onPullDownRefresh" refresher-triggered="{{refreshing}}">
+    <view wx:if="{{loading}}" class="loading-state">
+      <van-loading color="#E07A5F" size="48rpx">加载中...</van-loading>
+    </view>
+    <view wx:elif="{{!loading && list.length > 0}}" class="collect-grid">
+      <view
+        wx:for="{{list}}"
+        wx:key="id"
+        class="collect-card"
+        bindtap="onTap"
+        data-id="{{item.id}}"
+      >
+        <view class="collect-cover">
+          <image wx:if="{{item.cover}}" class="cover-img" src="{{item.cover}}" mode="aspectFill" />
+          <text wx:else class="cover-letter">{{item.coverLetter}}</text>
+        </view>
+        <view class="collect-info">
+          <text class="collect-title">{{item.title}}</text>
+          <view class="collect-meta">
+            <text class="collect-author">{{item.authorName}}</text>
+            <view class="unlike-btn" catchtap="onUnlike" data-id="{{item.id}}" data-idx="{{index}}">
+              <van-icon name="star" size="26rpx" color="#E07A5F" />
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- Empty -->
+    <view wx:elif="{{!loading && list.length === 0}}" class="empty-state">
+      <view class="empty-icon">
+        <van-icon name="star-o" size="80rpx" color="#CCCCCC" />
+      </view>
+      <text class="empty-title">暂无收藏</text>
+      <text class="empty-sub">去创意工坊逛逛，发现喜欢的作品吧</text>
+    </view>
+  </scroll-view>
+</view>

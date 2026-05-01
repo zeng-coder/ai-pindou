@@ -1,0 +1,402 @@
+page {
+  background: #FAF8F5;
+}
+
+.page {
+  min-height: 100vh;
+  padding-bottom: 40rpx;
+}
+
+/* Store Card */
+.store-card {
+  margin: 24rpx 32rpx;
+  padding: 32rpx;
+  background: #fff;
+  border-radius: 20rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.05);
+}
+
+.store-info {
+  display: flex;
+  align-items: center;
+  margin-bottom: 32rpx;
+}
+
+.store-avatar {
+  width: 100rpx;
+  height: 100rpx;
+  background: linear-gradient(135deg, #E07A5F, #F2A68D);
+  border-radius: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 24rpx;
+}
+
+.store-letter {
+  font-size: 40rpx;
+  color: #fff;
+  font-weight: 700;
+}
+
+.store-detail {
+  flex: 1;
+}
+
+.store-name {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #2D2D2D;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.store-status {
+  font-size: 24rpx;
+  color: #81B29A;
+  background: #F0FAF4;
+  padding: 6rpx 16rpx;
+  border-radius: 16rpx;
+  display: inline-block;
+}
+
+.store-status.error {
+  color: #E07A5F;
+  background: #FDF2EF;
+}
+
+.store-stats {
+  display: flex;
+  justify-content: space-around;
+  padding-top: 24rpx;
+  border-top: 1rpx solid #F0EBE7;
+}
+
+.stat-item {
+  text-align: center;
+}
+
+.stat-value {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #E07A5F;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.stat-label {
+  font-size: 24rpx;
+  color: #8C8C8C;
+}
+
+/* No Store Tip */
+.no-store-tip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60rpx 32rpx;
+  text-align: center;
+}
+
+.tip-icon {
+  font-size: 80rpx;
+  margin-bottom: 24rpx;
+}
+
+.tip-text {
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 32rpx;
+}
+
+/* Goods Section */
+.goods-section {
+  margin: 0 32rpx;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #2D2D2D;
+}
+
+.btn-icon {
+  font-size: 32rpx;
+  font-weight: 700;
+  margin-right: 8rpx;
+}
+
+/* Goods List */
+.goods-list {
+  margin-top: 24rpx;
+  max-height: 60vh;
+}
+
+.goods-item {
+  display: flex;
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.03);
+}
+
+.goods-cover {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 12rpx;
+  overflow: hidden;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+
+.goods-placeholder {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #FFB5BA, #FF8A95);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.goods-img {
+  width: 100%;
+  height: 100%;
+}
+
+.placeholder-text {
+  font-size: 48rpx;
+  color: #fff;
+  font-weight: 700;
+}
+
+.goods-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.goods-name {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #2D2D2D;
+  display: block;
+  margin-bottom: 8rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.goods-desc {
+  font-size: 24rpx;
+  color: #8C8C8C;
+  display: block;
+  margin-bottom: 12rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.goods-meta {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.goods-price {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #E07A5F;
+}
+
+.goods-stock {
+  font-size: 22rpx;
+  color: #8C8C8C;
+}
+
+.goods-stock.low {
+  color: #E07A5F;
+}
+
+.goods-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 12rpx;
+  margin-left: 16rpx;
+}
+
+.action-btn {
+  padding: 10rpx 20rpx;
+  font-size: 22rpx;
+  color: #666;
+  background: #F5F5F5;
+  border-radius: 16rpx;
+}
+
+.action-btn:active {
+  background: #EBEBEB;
+}
+
+.action-btn.online {
+  color: #81B29A;
+  background: #F0FAF4;
+}
+
+.action-btn.delete {
+  color: #E07A5F;
+  background: #FDF2EF;
+}
+
+/* Empty State */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 80rpx 32rpx;
+}
+
+.empty-icon {
+  font-size: 100rpx;
+  margin-bottom: 24rpx;
+}
+
+.empty-text {
+  font-size: 30rpx;
+  color: #2D2D2D;
+  margin-bottom: 12rpx;
+}
+
+.empty-hint {
+  font-size: 24rpx;
+  color: #8C8C8C;
+}
+
+.loading-state {
+  display: flex;
+  justify-content: center;
+  padding: 40rpx;
+}
+
+/* Form Popup */
+.form-popup {
+  display: flex;
+  flex-direction: column;
+  max-height: 90vh;
+}
+
+.form-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 32rpx;
+  border-bottom: 1rpx solid #F0EBE7;
+}
+
+.form-title {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #2D2D2D;
+}
+
+.form-close {
+  width: 56rpx;
+  height: 56rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #F5F5F5;
+  border-radius: 50%;
+  font-size: 36rpx;
+  color: #8C8C8C;
+}
+
+.form-content {
+  flex: 1;
+  padding: 24rpx 32rpx;
+  max-height: 60vh;
+}
+
+.form-item {
+  margin-bottom: 32rpx;
+}
+
+.form-label {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #2D2D2D;
+  display: block;
+  margin-bottom: 12rpx;
+}
+
+.cover-uploader {
+  width: 200rpx;
+  height: 200rpx;
+}
+
+.cover-preview {
+  width: 100%;
+  height: 100%;
+  border-radius: 16rpx;
+}
+
+.upload-placeholder {
+  width: 100%;
+  height: 100%;
+  background: #F5F5F5;
+  border: 2rpx dashed #E0E0E0;
+  border-radius: 16rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.upload-icon {
+  font-size: 48rpx;
+  color: #8C8C8C;
+  margin-bottom: 8rpx;
+}
+
+.upload-text {
+  font-size: 24rpx;
+  color: #8C8C8C;
+}
+
+.category-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.category-item {
+  padding: 16rpx 28rpx;
+  background: #F5F5F5;
+  border-radius: 24rpx;
+  font-size: 26rpx;
+  color: #666;
+}
+
+.category-item.active {
+  background: #FDF2EF;
+  color: #E07A5F;
+  font-weight: 500;
+}
+
+.form-footer {
+  display: flex;
+  gap: 24rpx;
+  padding: 24rpx 32rpx;
+  border-top: 1rpx solid #F0EBE7;
+}
+
+.form-footer button {
+  flex: 1;
+}

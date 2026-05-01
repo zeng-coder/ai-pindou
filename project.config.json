@@ -1,5 +1,5 @@
 {
-  "appid": "wx482fbb50bc69b440",
+  "appid": "wx648479b652fcc6de",
   "setting": {
     "urlCheck": false,
     "es6": true,
@@ -20,8 +20,8 @@
   },
   "compileType": "miniprogram",
   "libVersion": "3.3.5",
-  "projectname": "pindou-saas",
-  "description": "拼豆加盟 SaaS 系统 - 微信小程序端",
+  "projectname": "mochou-pindou",
+  "description": "莫愁拼豆 - 微信小程序端",
   "packOptions": {
     "ignore": [],
     "include": []
@@ -29,5 +29,6 @@
   "editorSetting": {
     "tabIndent": "insertSpaces",
     "tabSize": 2
-  }
+  },
+  "cloudfunctionTemplateRoot": "cloudfunctionTemplate/"
 }

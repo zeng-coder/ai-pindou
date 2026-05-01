@@ -1,0 +1,96 @@
+<view class="store-selector-mask" hidden="{{!visible}}" bindtap="onClose">
+  <view class="store-selector-panel" catchtap="onPreventBubble">
+    <!-- Header -->
+    <view class="panel-header">
+      <text class="panel-title">选择门店</text>
+      <view class="close-btn" bindtap="onClose">
+        <text class="close-icon">×</text>
+      </view>
+    </view>
+
+    <!-- City Selector (shown in city mode with 2+ cities) -->
+    <view class="city-bar" wx:if="{{mode === 'city' && cities.length > 1}}">
+      <text class="city-label">选择城市</text>
+      <view class="city-row">
+        <view class="city-chip {{selectedCity === item ? 'active' : ''}}"
+              wx:for="{{cities}}"
+              wx:key="*this"
+              bindtap="onSelectCity"
+              data-city="{{item}}">
+          <text>{{item}}</text>
+        </view>
+        <view class="city-gps-btn" bindtap="onRetryGps">
+          <text>📍 定位</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- Status bar: city mode with 1 city or selected -->
+    <view class="status-bar" wx:if="{{mode === 'city' && selectedCity}}">
+      <text class="status-icon">🏙️</text>
+      <text class="status-text">{{selectedCity}} · {{stores.length}}家门店</text>
+      <view class="status-gps" bindtap="onRetryGps">
+        <text>📍 重新定位</text>
+      </view>
+    </view>
+
+    <!-- Status bar: GPS mode -->
+    <view class="status-bar" wx:if="{{mode === 'gps' && stores.length > 0}}">
+      <text class="status-icon">📍</text>
+      <text class="status-text">附近门店</text>
+    </view>
+
+    <!-- Store List -->
+    <scroll-view class="store-list" scroll-y>
+      <view class="store-item {{item._id === currentStoreId ? 'active' : ''}}"
+            wx:for="{{stores}}"
+            wx:key="_id"
+            bindtap="onSelectStore"
+            data-store="{{item}}">
+        <view class="store-avatar">
+          <text class="store-letter">{{item.avatarLetter || '店'}}</text>
+        </view>
+        <view class="store-content">
+          <view class="store-name-row">
+            <text class="store-name">{{item.name}}</text>
+            <text class="store-city-tag" wx:if="{{item.city}}">{{item.city}}</text>
+          </view>
+          <text class="store-desc" wx:if="{{item.desc}}">{{item.desc}}</text>
+          <text class="store-address" wx:if="{{item.address}}">{{item.address}}</text>
+        </view>
+        <view class="store-check" wx:if="{{item._id === currentStoreId}}">
+          <text class="check-icon">✓</text>
+        </view>
+      </view>
+
+      <!-- Empty: city mode, selected city, no stores -->
+      <view class="empty-state" wx:if="{{stores.length === 0 && !loading && selectedCity}}">
+        <text class="empty-icon">🏪</text>
+        <text class="empty-text">该城市暂无门店</text>
+        <view class="empty-action" bindtap="onRetryGps">
+          <text>📍 试试定位附近门店</text>
+        </view>
+      </view>
+    </scroll-view>
+
+    <!-- Prompt: city mode, no cities available at all -->
+    <view class="city-prompt" wx:if="{{mode === 'city' && cities.length === 0 && !loading}}">
+      <text class="city-prompt-icon">🗺️</text>
+      <text class="city-prompt-text">暂无可用城市</text>
+      <text class="city-prompt-hint">请稍后重试，或联系客服</text>
+    </view>
+
+    <!-- Loading -->
+    <view class="loading-state" wx:if="{{loading}}">
+      <view class="loading-spinner"></view>
+      <text class="loading-text">
+        {{mode === 'gps' ? '正在定位获取附近门店...' : '正在加载城市门店...'}}
+      </text>
+    </view>
+
+    <!-- Footer -->
+    <view class="panel-footer">
+      <text class="footer-hint">选择一个门店查看该店的商品</text>
+    </view>
+  </view>
+</view>

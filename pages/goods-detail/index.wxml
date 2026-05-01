@@ -1,0 +1,106 @@
+<view class="page">
+  <!-- Cover -->
+  <view class="cover-section">
+    <view class="cover" style="background: linear-gradient(135deg, {{goods.color1}}, {{goods.color2}});">
+      <text class="cover-letter">{{goods.letter}}</text>
+    </view>
+  </view>
+
+  <!-- Price & Title -->
+  <view class="info-section">
+    <view class="price-row">
+      <text class="price">¥{{goods.price}}</text>
+      <text class="original" wx:if="{{goods.originalPrice}}">¥{{goods.originalPrice}}</text>
+      <view class="discount" wx:if="{{goods.originalPrice}}">
+        <text>{{goods.discount}}</text>
+      </view>
+    </view>
+    <view class="title-row">
+      <text class="title">{{goods.name}}</text>
+    </view>
+    <view class="desc-row">
+      <text class="desc">{{goods.desc}}</text>
+    </view>
+    <view class="tags-row">
+      <text class="tag" wx:for="{{goods.tags}}" wx:key="index">{{item}}</text>
+    </view>
+  </view>
+
+  <!-- Specs Selection -->
+  <view class="specs-section">
+    <view class="section-title">选择规格</view>
+    <view class="spec-item">
+      <text class="spec-label">尺寸</text>
+      <view class="spec-options">
+        <text class="spec-option {{goods.selectedSize === item ? 'active' : ''}}" wx:for="{{goods.sizes}}" wx:key="index" bindtap="selectSize" data-size="{{item}}">{{item}}</text>
+      </view>
+    </view>
+    <view class="spec-item">
+      <text class="spec-label">颜色数</text>
+      <view class="spec-options">
+        <text class="spec-option {{goods.selectedColor === item ? 'active' : ''}}" wx:for="{{goods.colors}}" wx:key="index" bindtap="selectColor" data-color="{{item}}">{{item}}</text>
+      </view>
+    </view>
+    <view class="spec-item">
+      <text class="spec-label">数量</text>
+      <view class="quantity">
+        <text class="qty-btn" bindtap="decreaseQty">-</text>
+        <text class="qty-num">{{quantity}}</text>
+        <text class="qty-btn" bindtap="increaseQty">+</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Service -->
+  <view class="service-section">
+    <view class="section-title">服务保障</view>
+    <view class="service-list">
+      <view class="service-item">
+        <text class="service-icon">✅</text>
+        <text class="service-text">专业拼豆定制</text>
+      </view>
+      <view class="service-item">
+        <text class="service-icon">🚚</text>
+        <text class="service-text">7天无理由退换</text>
+      </view>
+      <view class="service-item">
+        <text class="service-icon">📦</text>
+        <text class="service-text">实物与图案一致</text>
+      </view>
+      <view class="service-item">
+        <text class="service-icon">💬</text>
+        <text class="service-text">在线客服咨询</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Details -->
+  <view class="detail-section">
+    <view class="section-title">商品详情</view>
+    <view class="detail-content">
+      <text class="detail-text">{{goods.detail}}</text>
+    </view>
+  </view>
+
+  <!-- Bottom Bar -->
+  <view class="bottom-bar">
+    <view class="bar-left">
+      <view class="bar-icon">
+        <text>❤️</text>
+        <text class="icon-text">收藏</text>
+      </view>
+      <view class="bar-icon">
+        <text>🛒</text>
+        <text class="icon-text">购物车</text>
+      </view>
+    </view>
+    <view class="bar-right">
+      <view class="add-cart-btn" bindtap="addToCart">
+        <text>加入购物车</text>
+      </view>
+      <view class="buy-btn" bindtap="buyNow">
+        <text>立即购买</text>
+      </view>
+    </view>
+  </view>
+</view>

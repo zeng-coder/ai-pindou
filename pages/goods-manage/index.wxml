@@ -1,0 +1,238 @@
+<view class="page">
+  <!-- Nav Bar -->
+  <van-nav-bar
+    title="商品管理"
+    left-arrow
+    bind:click-left="onBack"
+  />
+
+  <!-- Store Info Card -->
+  <view class="store-card">
+    <view class="store-info">
+      <view class="store-avatar">
+        <text class="store-letter">{{storeName.charAt(0) || '店'}}</text>
+      </view>
+      <view class="store-detail">
+        <text class="store-name">{{storeName}}</text>
+        <text class="store-status" wx:if="{{storeId}}">营业中</text>
+        <text class="store-status error" wx:else>未开通门店</text>
+      </view>
+    </view>
+    <view class="store-stats">
+      <view class="stat-item">
+        <text class="stat-value">{{totalGoods}}</text>
+        <text class="stat-label">全部商品</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{onlineGoods}}</text>
+        <text class="stat-label">上架中</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{offlineGoods}}</text>
+        <text class="stat-label">已下架</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- No Store Warning -->
+  <view class="no-store-tip" wx:if="{{!storeId}}">
+    <text class="tip-icon">⚠️</text>
+    <text class="tip-text">您还没有开通门店，无法管理商品</text>
+    <van-button type="primary" size="small" bind:click="onApplyStore">申请开通门店</van-button>
+  </view>
+
+  <!-- Goods List -->
+  <view class="goods-section" wx:if="{{storeId}}">
+    <view class="section-header">
+      <text class="section-title">商品列表</text>
+      <van-button type="primary" size="small" bind:click="onAddGoods">
+        <text class="btn-icon">+</text> 添加商品
+      </van-button>
+    </view>
+
+    <!-- Tabs -->
+    <van-tabs active="{{ currentTab }}" bind:change="onTabChange">
+      <van-tab title="全部" name="all"></van-tab>
+      <van-tab title="上架中" name="online"></van-tab>
+      <van-tab title="已下架" name="offline"></van-tab>
+    </van-tabs>
+
+    <!-- Goods List -->
+    <scroll-view class="goods-list" scroll-y>
+      <view class="goods-item" wx:for="{{goodsList}}" wx:key="_id">
+        <view class="goods-cover">
+          <image
+            class="goods-img"
+            mode="aspectFill"
+            src="{{item.cover}}"
+            wx:if="{{item.cover}}"
+          />
+          <view class="goods-placeholder" wx:else>
+            <text class="placeholder-text">{{item.name.charAt(0)}}</text>
+          </view>
+        </view>
+        <view class="goods-info">
+          <text class="goods-name">{{item.name}}</text>
+          <text class="goods-desc">{{item.desc || '暂无描述'}}</text>
+          <view class="goods-meta">
+            <text class="goods-price">¥{{item.price}}</text>
+            <text class="goods-stock" wx:if="{{item.stock > 0}}">库存: {{item.stock}}</text>
+            <text class="goods-stock low" wx:else>库存不足</text>
+          </view>
+        </view>
+        <view class="goods-actions">
+          <view class="action-btn {{item.status === 'online' ? 'online' : ''}}" bindtap="onToggleStatus" data-goods="{{item}}">
+            <text>{{item.status === 'online' ? '下架' : '上架'}}</text>
+          </view>
+          <view class="action-btn" bindtap="onEditGoods" data-goods="{{item}}">
+            <text>编辑</text>
+          </view>
+          <view class="action-btn delete" bindtap="onDeleteGoods" data-goods="{{item}}">
+            <text>删除</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- Empty State -->
+      <view class="empty-state" wx:if="{{goodsList.length === 0 && !loading}}">
+        <text class="empty-icon">📦</text>
+        <text class="empty-text">暂无商品</text>
+        <text class="empty-hint">点击上方按钮添加您的第一个商品</text>
+      </view>
+
+      <!-- Loading -->
+      <view class="loading-state" wx:if="{{loading}}">
+        <van-loading size="24px">加载中...</van-loading>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- Add/Edit Goods Popup -->
+  <van-popup
+    show="{{ formVisible }}"
+    position="bottom"
+    round
+    custom-style="max-height: 90vh;"
+    bind:close="onCloseForm"
+  >
+    <view class="form-popup">
+      <view class="form-header">
+        <text class="form-title">{{editingGoods ? '编辑商品' : '添加商品'}}</text>
+        <view class="form-close" bindtap="onCloseForm">×</view>
+      </view>
+
+      <scroll-view class="form-content" scroll-y>
+        <!-- Cover Image -->
+        <view class="form-item">
+          <text class="form-label">商品封面</text>
+          <view class="cover-uploader" bindtap="onChooseImage">
+            <image
+              class="cover-preview"
+              mode="aspectFill"
+              src="{{formData.cover}}"
+              wx:if="{{formData.cover}}"
+            />
+            <view class="upload-placeholder" wx:else>
+              <text class="upload-icon">+</text>
+              <text class="upload-text">上传封面</text>
+            </view>
+          </view>
+        </view>
+
+        <!-- Name -->
+        <view class="form-item">
+          <text class="form-label">商品名称 *</text>
+          <van-field
+            value="{{ formData.name }}"
+            placeholder="请输入商品名称"
+            bind:change="onFieldChange"
+            data-field="name"
+          />
+        </view>
+
+        <!-- Category -->
+        <view class="form-item">
+          <text class="form-label">商品分类 *</text>
+          <view class="category-picker">
+            <view
+              class="category-item {{formData.category === item.value ? 'active' : ''}}"
+              wx:for="{{categories}}"
+              wx:key="value"
+              bindtap="onSelectCategory"
+              data-category="{{item.value}}"
+            >
+              <text>{{item.label}}</text>
+            </view>
+          </view>
+        </view>
+
+        <!-- Price -->
+        <view class="form-item">
+          <text class="form-label">商品价格 *</text>
+          <van-field
+            type="digit"
+            value="{{ formData.price }}"
+            placeholder="请输入价格"
+            bind:change="onFieldChange"
+            data-field="price"
+          />
+        </view>
+
+        <!-- Original Price -->
+        <view class="form-item">
+          <text class="form-label">原价（选填）</text>
+          <van-field
+            type="digit"
+            value="{{ formData.originalPrice }}"
+            placeholder="用于显示折扣价"
+            bind:change="onFieldChange"
+            data-field="originalPrice"
+          />
+        </view>
+
+        <!-- Description -->
+        <view class="form-item">
+          <text class="form-label">商品描述</text>
+          <van-field
+            type="textarea"
+            value="{{ formData.desc }}"
+            placeholder="请输入商品描述"
+            autosize
+            bind:change="onFieldChange"
+            data-field="desc"
+          />
+        </view>
+
+        <!-- Tags -->
+        <view class="form-item">
+          <text class="form-label">标签（用逗号分隔）</text>
+          <van-field
+            value="{{ formData.tags }}"
+            placeholder="如：热销,新品,特惠"
+            bind:change="onFieldChange"
+            data-field="tags"
+          />
+        </view>
+
+        <!-- Stock -->
+        <view class="form-item">
+          <text class="form-label">库存数量</text>
+          <van-field
+            type="digit"
+            value="{{ formData.stock }}"
+            placeholder="请输入库存数量"
+            bind:change="onFieldChange"
+            data-field="stock"
+          />
+        </view>
+      </scroll-view>
+
+      <view class="form-footer">
+        <van-button type="default" size="large" bind:click="onCloseForm">取消</van-button>
+        <van-button type="primary" size="large" loading="{{submitting}}" bind:click="onSubmitForm">
+          {{editingGoods ? '保存' : '添加'}}
+        </van-button>
+      </view>
+    </view>
+  </van-popup>
+</view>

@@ -1,0 +1,30 @@
+{
+  "collectionName": "orders",
+  "schema": {
+    "bsonType": "object",
+    "required": [],
+    "properties": {
+      "status": {
+        "bsonType": "string",
+        "label": "订单状态",
+        "description": "pending/paid/shipped/completed/cancelled"
+      },
+      "productName": {
+        "bsonType": "string",
+        "label": "商品名称"
+      },
+      "totalAmount": {
+        "bsonType": "number",
+        "label": "总金额"
+      },
+      "cover": {
+        "bsonType": "string",
+        "label": "商品封面图"
+      },
+      "createTime": {
+        "bsonType": "timestamp",
+        "label": "创建时间"
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "collectionName": "users",
+  "schema": {
+    "bsonType": "object",
+    "required": [],
+    "properties": {
+      "avatarUrl": {
+        "bsonType": "string",
+        "label": "头像URL"
+      },
+      "nickName": {
+        "bsonType": "string",
+        "label": "昵称"
+      },
+      "updateTime": {
+        "bsonType": "timestamp",
+        "label": "更新时间"
+      }
+    }
+  }
+}

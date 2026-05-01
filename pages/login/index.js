@@ -1,13 +1,9 @@
 /**
  * 登录页 - pages/login/index.js
  *
- * 流程：
- * 1. 微信一键登录（推荐）：调用 wx.login() 获取 code，提交到 authService
- * 2. 游客体验：跳过登录，直接以 customer 角色进入
- *
- * 登录成功后：
- * - 保存用户信息到 app.globalData
- * - 跳转回上一页或首页
+ * 支持两种登录方式：
+ * 1. 微信一键登录（获取昵称头像）
+ * 2. 微信手机号快速登录（无需输入，一键获取手机号）
  */
 
 const app = getApp();
@@ -16,195 +12,179 @@ Page({
   data: {
     loading: false,
     loadingText: '正在登录...',
-
-    // 微信用户信息（用户点击授权后填充）
-    userInfo: null,
-    hasUserInfo: false,
-
-    // 角色（当前固定为 customer，未来由 Web 端管理员分配）
-    roles: [
-      { value: 'customer', label: '顾客', desc: 'AI生成，下单定制', checked: true },
-    ],
-    currentRole: 'customer',
+    currentTab: 'wechat',
+    agreed: true,
   },
 
-  onLoad(options) {
-    // 检查是否已登录
+  onLoad() {
     if (app.isLoggedIn()) {
       this._goBackOrHome();
-      return;
-    }
-
-    // 恢复本地缓存的用户信息
-    const cached = wx.getStorageSync('userRecord');
-    if (cached) {
-      this.setData({ userInfo: cached, hasUserInfo: true });
     }
   },
 
   /**
-   * 微信一键登录（推荐）
-   * 使用 wx.getUserProfile 获取用户昵称和头像，再调用 wx.login 获取 code
+   * 切换登录方式Tab
+   */
+  onSwitchTab(e) {
+    const tab = e.currentTarget.dataset.tab;
+    this.setData({ currentTab: tab });
+  },
+
+  /**
+   * 切换协议勾选状态
+   */
+  onToggleAgreement() {
+    this.setData({ agreed: !this.data.agreed });
+  },
+
+  /**
+   * 微信一键登录 - 获取昵称头像
    */
   onWechatLogin() {
+    if (!this.data.agreed) {
+      wx.showToast({ title: '请先阅读并同意用户协议', icon: 'none' });
+      return;
+    }
+
     if (this.data.loading) return;
+    this.setData({ loading: true, loadingText: '正在获取授权...' });
 
-    this.setData({ loading: true, loadingText: '正在获取微信授权...' });
+    wx.getUserProfile({
+      desc: '用于完善您的个人资料',
+      success: (profileRes) => {
+        const { avatarUrl, nickName } = profileRes.userInfo || {};
 
-    // 先获取 code
-    wx.login({
-      success: (loginRes) => {
-        if (!loginRes.code) {
-          this._showError('获取登录凭证失败，请重试');
-          return;
-        }
+        this.setData({ loadingText: '正在登录...' });
 
-        // 获取用户信息（需要用户手动点击授权按钮）
-        wx.getUserProfile({
-          desc: '用于完善您的个人资料和下单体验',
-          success: (profileRes) => {
-            const { nickName, avatarUrl } = profileRes.userInfo;
-            this._doLogin(loginRes.code, nickName, avatarUrl);
+        wx.login({
+          success: (loginRes) => {
+            const code = loginRes.code;
+
+            wx.cloud.callFunction({
+              name: 'authService',
+              data: { action: 'login', code, nickName, avatarUrl },
+              success: (res) => {
+                const result = res.result;
+                if (result.code !== 0) {
+                  this._showError(result.message || '登录失败');
+                  return;
+                }
+
+                app.setUserContext(result.data);
+
+                const record = { ...result.data };
+                record.nickName = nickName;
+                record.avatarUrl = avatarUrl;
+                wx.setStorageSync('userRecord', record);
+
+                wx.showToast({ title: '登录成功', icon: 'success', duration: 1200 });
+                setTimeout(() => this._goBackOrHome(), 1000);
+              },
+              fail: () => {
+                this._showError('服务暂时不可用，请稍后重试');
+              },
+            });
           },
-          fail: (err) => {
-            // 用户拒绝授权，仍可用 code 登录（昵称为默认名）
-            console.warn('[login] 用户拒绝获取个人信息', err);
-            this._doLogin(loginRes.code, null, null);
+          fail: () => {
+            this._showError('微信授权失败，请重试');
           },
         });
       },
-      fail: (err) => {
-        this._showError('微信登录失败，请检查网络');
+      fail: () => {
+        this.setData({ loading: false });
       },
     });
   },
 
   /**
-   * 调用云函数完成登录
-   * @param {string} code - 微信登录凭证
-   * @param {string|null} nickName - 微信昵称
-   * @param {string|null} avatarUrl - 微信头像
+   * 微信手机号快速登录
+   * 使用微信官方手机号快速验证组件，用户点击后直接获取手机号完成登录
    */
-  _doLogin(code, nickName, avatarUrl) {
-    this.setData({ loadingText: '正在验证身份...' });
+  onGetPhoneNumber(e) {
+    if (!this.data.agreed) {
+      wx.showToast({ title: '请先阅读并同意用户协议', icon: 'none' });
+      return;
+    }
 
+    if (this.data.loading) return;
+
+    const { errMsg, code, errno } = e.detail || {};
+
+    // 检查是否成功获取 code
+    if (errMsg && errMsg.indexOf('fail') !== -1) {
+      // 用户拒绝或失败
+      if (errno === -12005) {
+        wx.showToast({ title: '用户拒绝授权手机号', icon: 'none' });
+      } else {
+        wx.showToast({ title: '获取手机号失败，请重试', icon: 'none' });
+      }
+      return;
+    }
+
+    if (!code) {
+      wx.showToast({ title: '获取授权失败，请重试', icon: 'none' });
+      return;
+    }
+
+    this.setData({ loading: true, loadingText: '正在验证手机号...' });
+
+    // 调用云函数，使用微信动态令牌完成登录
     wx.cloud.callFunction({
       name: 'authService',
-      data: {
-        action: 'login',
-        code,
-        nickName,
-        avatarUrl,
-      },
+      data: { action: 'phoneQuickLogin', code },
       success: (res) => {
-        if (res.statusCode !== 200) {
-          this._showError('网络请求失败，请重试');
-          return;
-        }
-
-        const result = res.result;
-
+        const result = res.result || {};
         if (result.code !== 0) {
           this._showError(result.message || '登录失败');
           return;
         }
 
-        // 登录成功：保存用户上下文
         app.setUserContext(result.data);
+        wx.setStorageSync('userRecord', result.data);
 
-        wx.showToast({
-          title: '登录成功',
-          icon: 'success',
-          duration: 1200,
-        });
-
+        wx.showToast({ title: '登录成功', icon: 'success', duration: 1200 });
         setTimeout(() => this._goBackOrHome(), 1000);
       },
-      fail: (err) => {
-        console.error('[login] 调用 authService 失败', err);
-
-        // 网络异常降级：本地游客模式（用于调试）
-        if (err.errno === -404011 || err.errno === -404012) {
-          console.warn('[login] 云函数不可用，降级为本地游客模式');
-          this._fallbackGuestLogin();
-          return;
-        }
-
+      fail: () => {
         this._showError('服务暂时不可用，请稍后重试');
       },
     });
   },
 
   /**
-   * 网络异常时的降级游客登录（仅用于开发调试）
+   * 用户协议
    */
-  _fallbackGuestLogin() {
-    const guestUser = {
-      userId: 'guest_' + Date.now(),
-      openid: 'guest_' + Date.now(),
-      unionid: null,
-      nickName: '游客',
-      avatarUrl: '',
-      role: 'customer',
-      ownerId: null,
-    };
-
-    app.setUserContext(guestUser);
-
-    wx.showToast({
-      title: '游客模式（调试）',
-      icon: 'none',
-      duration: 2000,
+  onUserAgreement() {
+    wx.showModal({
+      title: '用户协议',
+      content: '这里是用户协议的内容...\n（开发中）',
+      showCancel: false,
     });
-
-    setTimeout(() => this._goBackOrHome(), 1500);
   },
 
   /**
-   * 游客快速体验
+   * 隐私政策
    */
-  onQuick() {
-    if (this.data.loading) return;
-
-    const guestUser = {
-      userId: 'guest_' + Date.now(),
-      openid: 'guest_' + Date.now(),
-      unionid: null,
-      nickName: '游客',
-      avatarUrl: '',
-      role: 'customer',
-      ownerId: null,
-    };
-
-    app.setUserContext(guestUser);
-
-    wx.showToast({
-      title: '登录成功',
-      icon: 'success',
-      duration: 800,
+  onPrivacyPolicy() {
+    wx.showModal({
+      title: '隐私政策',
+      content: '这里是隐私政策的内容...\n（开发中）',
+      showCancel: false,
     });
-
-    setTimeout(() => this._goBackOrHome(), 800);
   },
 
-  /**
-   * 登录成功后跳转
-   * 优先返回上一页，否则跳转首页
-   */
+  // ---- Private Methods ----
+
   _goBackOrHome() {
+    this.setData({ loading: false });
     const pages = getCurrentPages();
     if (pages.length >= 2) {
-      const prevPage = pages[pages.length - 2];
-      prevPage.onLoad && prevPage.onLoad(prevPage.options);
       wx.navigateBack();
     } else {
       wx.switchTab({ url: '/pages/home/index' });
     }
   },
 
-  /**
-   * 显示错误提示
-   */
   _showError(msg) {
     this.setData({ loading: false, loadingText: '' });
     wx.showToast({ title: msg, icon: 'none', duration: 2000 });

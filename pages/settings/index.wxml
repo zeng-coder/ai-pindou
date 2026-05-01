@@ -1,18 +1,136 @@
 <view class="page">
+  <!-- Profile Card -->
+  <view class="profile-section">
+    <view class="profile-card">
+      <view class="avatar-wrap" bindtap="onChooseAvatar">
+        <image
+          wx:if="{{form.avatarUrl}}"
+          class="avatar-img"
+          src="{{form.avatarUrl}}"
+          mode="aspectFill"
+        />
+        <view wx:else class="avatar-placeholder">
+          <text class="avatar-initials">{{userInfo && userInfo.nickName ? userInfo.nickName[0] : '未'}}</text>
+        </view>
+        <view class="avatar-edit-icon">
+          <van-icon name="photograph" size="20rpx" color="#fff" />
+        </view>
+      </view>
+      <view class="profile-detail">
+        <input
+          class="nickname-input"
+          type="text"
+          maxlength="20"
+          placeholder="点击设置昵称"
+          placeholder-class="nickname-placeholder"
+          value="{{form.nickName}}"
+          bindinput="onNicknameInput"
+        />
+        <text class="profile-id" wx:if="{{userInfo && userInfo._id}}">ID: {{userInfo._id}}</text>
+      </view>
+      <van-icon name="arrow-right" size="32rpx" color="#CCCCCC" class="profile-arrow" />
+    </view>
+  </view>
+
+  <!-- Privacy Settings Section -->
   <view class="section">
-    <van-cell-group title="店铺信息" inset>
-      <van-cell title="店铺名称">
-        <input slot="right-icon" class="inline-input" value="{{shop.name}}" bindinput="onNameInput" placeholder="请输入店铺名称" />
-      </van-cell>
-      <van-cell title="联系电话">
-        <input slot="right-icon" class="inline-input" type="number" value="{{shop.phone}}" bindinput="onPhoneInput" placeholder="请输入联系电话" />
-      </van-cell>
-      <van-cell title="店铺地址">
-        <input slot="right-icon" class="inline-input" value="{{shop.address}}" bindinput="onAddressInput" placeholder="请输入店铺地址" />
-      </van-cell>
-    </van-cell-group>
+    <view class="section-header">
+      <text class="section-title">隐私设置</text>
+    </view>
+    <view class="menu-card">
+      <view class="menu-item no-border">
+        <view class="menu-item-left">
+          <view class="menu-icon" style="background: linear-gradient(135deg, #FFEBEE 0%, #FFCDD2 100%);">
+            <text class="menu-emoji">👁️</text>
+          </view>
+          <view class="menu-text">
+            <text class="menu-title">收藏公开</text>
+            <text class="menu-desc">允许他人查看我的收藏</text>
+          </view>
+        </view>
+        <van-switch
+          checked="{{privacy.showCollect}}"
+          size="44rpx"
+          active-color="#E07A5F"
+          bind:change="onPrivacyChange"
+          data-type="showCollect"
+        />
+      </view>
+      <view class="menu-divider"></view>
+      <view class="menu-item no-border">
+        <view class="menu-item-left">
+          <view class="menu-icon" style="background: linear-gradient(135deg, #E8EAF6 0%, #C5CAE9 100%);">
+            <text class="menu-emoji">🎨</text>
+          </view>
+          <view class="menu-text">
+            <text class="menu-title">作品展示</text>
+            <text class="menu-desc">允许作品被推荐展示</text>
+          </view>
+        </view>
+        <van-switch
+          checked="{{privacy.showWorks}}"
+          size="44rpx"
+          active-color="#E07A5F"
+          bind:change="onPrivacyChange"
+          data-type="showWorks"
+        />
+      </view>
+    </view>
   </view>
-  <view class="btn-wrap">
-    <van-button type="primary" round block custom-class="save-btn" bind:click="onSave">保存设置</van-button>
+
+  <!-- Other Settings Section -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">其他</text>
+    </view>
+    <view class="menu-card">
+      <view class="menu-item" bindtap="onAbout">
+        <view class="menu-item-left">
+          <view class="menu-icon" style="background: linear-gradient(135deg, #F5F0EC 0%, #E8E0DB 100%);">
+            <text class="menu-emoji">ℹ️</text>
+          </view>
+          <text class="menu-title">关于我们</text>
+        </view>
+        <view class="menu-item-right">
+          <text class="menu-version">v1.0.0</text>
+          <van-icon name="arrow" size="28rpx" color="#CCCCCC" />
+        </view>
+      </view>
+      <view class="menu-divider"></view>
+      <view class="menu-item" bindtap="onClearCache">
+        <view class="menu-item-left">
+          <view class="menu-icon" style="background: linear-gradient(135deg, #ECEFF1 0%, #CFD8DC 100%);">
+            <text class="menu-emoji">🗑️</text>
+          </view>
+          <text class="menu-title">清理缓存</text>
+        </view>
+        <view class="menu-item-right">
+          <text class="menu-value">{{cacheSize}}</text>
+          <van-icon name="arrow" size="28rpx" color="#CCCCCC" />
+        </view>
+      </view>
+      <view class="menu-divider"></view>
+      <view class="menu-item" bindtap="onCheckUpdate">
+        <view class="menu-item-left">
+          <view class="menu-icon" style="background: linear-gradient(135deg, #E3F2FD 0%, #BBDEFB 100%);">
+            <text class="menu-emoji">🔄</text>
+          </view>
+          <text class="menu-title">检查更新</text>
+        </view>
+        <view class="menu-item-right">
+          <van-icon name="arrow" size="28rpx" color="#CCCCCC" />
+        </view>
+      </view>
+    </view>
   </view>
+
+  <!-- Logout Button -->
+  <view class="logout-wrap" wx:if="{{userInfo}}">
+    <view class="logout-btn" bindtap="onLogout">
+      <van-icon name="close-circle-o" size="36rpx" color="#8C8C8C" />
+      <text>退出登录</text>
+    </view>
+  </view>
+
+  <view class="bottom-safe"></view>
 </view>

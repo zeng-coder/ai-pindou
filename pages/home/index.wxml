@@ -1,143 +1,143 @@
 <view class="page">
-  <!-- Hero Banner -->
-  <view class="hero">
-    <view class="hero-left">
-      <text class="hero-greeting">{{userInfo ? '欢迎回来' : '开启创作之旅'}}</text>
-      <text class="hero-name">{{userInfo && userInfo.nickname ? userInfo.nickname : '探索拼豆的无限可能'}}</text>
-      <view class="hero-role" wx:if="{{role}}">
-        <van-tag type="primary" size="small">{{role === 'owner' ? '老板' : role === 'staff' ? '员工' : '顾客'}}</van-tag>
+  <!-- Header with Search -->
+  <view class="home-header">
+    <view class="header-top">
+      <view class="logo-area">
+        <view class="logo-icon">
+          <text class="logo-text">豆</text>
+        </view>
+        <text class="logo-name">莫愁拼豆</text>
       </view>
-      <view wx:if="{{!role}}">
-        <van-button type="primary" size="small" round custom-class="hero-btn" bind:click="onLogin">立即登录</van-button>
+      <view class="search-box" bindtap="onSearch">
+        <van-icon name="search" size="32rpx" color="#8C8C8C" />
+        <text class="search-placeholder">搜索拼豆好物...</text>
       </view>
-    </view>
-    <view class="hero-right">
-      <view class="hero-circle"></view>
     </view>
   </view>
 
-  <!-- Quick Create -->
-  <view class="section">
-    <view class="section-head">
-      <text class="section-title">AI 智能生成</text>
-      <text class="section-sub">上传图片，AI 一键转换为拼豆图案</text>
-    </view>
-    <view class="create-card">
-      <view class="create-text">
-        <text class="create-title">用 AI 创作你的专属图案</text>
-        <text class="create-desc">支持图片识别和关键词生成，适配任意拼豆尺寸</text>
-      </view>
-      <van-button type="primary" round size="small" custom-class="create-btn" bind:click="onGenerate">开始创作</van-button>
-    </view>
-  </view>
-
-  <!-- Hot Patterns -->
-  <view class="section">
-    <view class="section-head row">
-      <text class="section-title">热门图案</text>
-      <text class="section-more">查看更多</text>
-    </view>
-    <scroll-view scroll-x class="pattern-scroll">
-      <view class="pattern-list">
-        <view
-          wx:for="{{hotPatterns}}"
-          wx:key="id"
-          class="pattern-card"
-          bindtap="onPattern"
-          data-id="{{item.id}}"
-        >
-          <view class="pattern-thumb">
-            <text class="pattern-letter">{{item.name.charAt(0)}}</text>
+  <!-- Scrollable Content -->
+  <scroll-view class="page-scroll" scroll-y enable-flex>
+    <!-- Banner Carousel -->
+    <view class="banner-section">
+      <swiper class="banner-swiper" indicator-dots indicator-active-color="#E07A5F" autoplay interval="4000" circular>
+        <swiper-item wx:for="{{banners}}" wx:key="id">
+          <view class="banner-item" style="background: linear-gradient(135deg, {{item.bgStart}} 0%, {{item.bgEnd}} 100%);">
+            <view class="banner-content">
+              <text class="banner-title">{{item.title}}</text>
+              <text class="banner-subtitle">{{item.subtitle}}</text>
+              <view class="banner-btn">
+                <text>{{item.btnText}}</text>
+              </view>
+            </view>
+            <view class="banner-icon">
+              <text class="banner-emoji">{{item.icon}}</text>
+            </view>
           </view>
-          <text class="pattern-name">{{item.name}}</text>
-          <text class="pattern-desc">{{item.desc}}</text>
+        </swiper-item>
+      </swiper>
+    </view>
+
+    <!-- Quick Navigation Grid -->
+    <view class="nav-grid">
+      <view class="nav-item" bindtap="onAI">
+        <view class="nav-icon" style="background: linear-gradient(135deg, #FFE5E0 0%, #FFD4CC 100%);">
+          <text class="nav-emoji">🎨</text>
+        </view>
+        <text class="nav-label">AI创作</text>
+      </view>
+      <view class="nav-item" bindtap="onShop">
+        <view class="nav-icon" style="background: linear-gradient(135deg, #E8F5E9 0%, #C8E6C9 100%);">
+          <text class="nav-emoji">🛒</text>
+        </view>
+        <text class="nav-label">拼豆商城</text>
+      </view>
+      <view class="nav-item" bindtap="onWorks">
+        <view class="nav-icon" style="background: linear-gradient(135deg, #FFF3E0 0%, #FFE0B2 100%);">
+          <text class="nav-emoji">🎭</text>
+        </view>
+        <text class="nav-label">创意工坊</text>
+      </view>
+      <view class="nav-item" bindtap="onOrders">
+        <view class="nav-icon" style="background: linear-gradient(135deg, #E3F2FD 0%, #BBDEFB 100%);">
+          <text class="nav-emoji">📦</text>
+        </view>
+        <text class="nav-label">我的订单</text>
+      </view>
+    </view>
+
+    <!-- Hot Recommendations -->
+    <view class="section">
+      <view class="section-header">
+        <view class="section-title-row">
+          <text class="section-title">热门推荐</text>
+          <view class="hot-badge">
+            <text class="hot-icon">🔥</text>
+            <text class="hot-text">HOT</text>
+          </view>
+        </view>
+        <view class="section-more" bindtap="onViewAll">
+          <text>查看全部</text>
+          <van-icon name="arrow" size="24rpx" color="#8C8C8C" />
         </view>
       </view>
-    </scroll-view>
-  </view>
-
-  <!-- Stats (owner/staff) -->
-  <view class="section" wx:if="{{role === 'owner'}}">
-    <view class="section-head row">
-      <text class="section-title">今日概况</text>
-      <text class="section-more" bindtap="onStats">数据统计</text>
+      <scroll-view class="hot-scroll" scroll-x enable-flex>
+        <view class="hot-list">
+          <view class="hot-card" wx:for="{{hotPatterns}}" wx:key="id" bindtap="onPattern" data-id="{{item.id}}">
+            <view class="hot-cover" style="background: linear-gradient(135deg, #{{item.bgStart}} 0%, #{{item.bgEnd}} 100%);">
+              <text class="hot-cover-letter">{{item.letter}}</text>
+            </view>
+            <view class="hot-info">
+              <text class="hot-name">{{item.name}}</text>
+              <text class="hot-desc">{{item.desc}}</text>
+              <text class="hot-price">¥{{item.price}}</text>
+            </view>
+          </view>
+        </view>
+      </scroll-view>
     </view>
-    <view class="stats-grid">
-      <view class="stat-cell">
-        <text class="stat-n">{{stats.pending || 0}}</text>
-        <text class="stat-l">待处理</text>
+
+    <!-- Most Popular "最In" Section -->
+    <view class="section">
+      <view class="section-header">
+        <view class="section-title-row">
+          <text class="section-title">最In</text>
+          <view class="new-badge">
+            <text class="new-text">NEW</text>
+          </view>
+        </view>
+        <view class="section-more" bindtap="onWorks">
+          <text>更多作品</text>
+          <van-icon name="arrow" size="24rpx" color="#8C8C8C" />
+        </view>
       </view>
-      <view class="stat-cell">
-        <text class="stat-n">{{stats.processing || 0}}</text>
-        <text class="stat-l">制作中</text>
-      </view>
-      <view class="stat-cell">
-        <text class="stat-n">¥{{stats.todayRevenue || 0}}</text>
-        <text class="stat-l">今日营收</text>
-      </view>
-      <view class="stat-cell">
-        <text class="stat-n">{{stats.staff || 0}}</text>
-        <text class="stat-l">员工</text>
+      <view class="trending-grid">
+        <view class="trending-card" wx:for="{{trendingList}}" wx:key="id" bindtap="onTrendingTap" data-id="{{item.id}}">
+          <view class="trending-cover" style="background: linear-gradient(135deg, #{{item.bgStart}} 0%, #{{item.bgEnd}} 100%);">
+            <text class="trending-letter">{{item.letter}}</text>
+            <view class="trending-badge" wx:if="{{item.isNew}}">
+              <text>NEW</text>
+            </view>
+          </view>
+          <view class="trending-info">
+            <text class="trending-title">{{item.title}}</text>
+            <view class="trending-meta">
+              <view class="trending-author">
+                <view class="author-avatar-small">
+                  <text class="author-letter-small">{{item.authorLetter}}</text>
+                </view>
+                <text class="author-name-small">{{item.author}}</text>
+              </view>
+              <view class="trending-likes">
+                <van-icon name="like" size="24rpx" color="#E07A5F" />
+                <text class="like-count">{{item.likes}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
       </view>
     </view>
-  </view>
 
-  <view class="section" wx:if="{{role === 'staff'}}">
-    <view class="section-head row">
-      <text class="section-title">今日概况</text>
-      <text class="section-more" bindtap="onTasks">任务列表</text>
-    </view>
-    <view class="stats-grid">
-      <view class="stat-cell">
-        <text class="stat-n">{{stats.pending || 0}}</text>
-        <text class="stat-l">待接单</text>
-      </view>
-      <view class="stat-cell">
-        <text class="stat-n">{{stats.inProgress || 0}}</text>
-        <text class="stat-l">进行中</text>
-      </view>
-      <view class="stat-cell">
-        <text class="stat-n">{{stats.doneToday || 0}}</text>
-        <text class="stat-l">今日完成</text>
-      </view>
-    </view>
-  </view>
-
-  <!-- Menu -->
-  <view class="section">
-    <van-cell-group border="{{false}}" custom-class="menu-group">
-      <van-cell
-        title="我的订单"
-        is-link
-        bind:click="onOrders"
-        custom-class="menu-cell"
-        title-class="menu-title"
-      />
-      <van-cell
-        title="员工管理"
-        is-link
-        wx:if="{{role === 'owner'}}"
-        bind:click="onStaff"
-        custom-class="menu-cell"
-        title-class="menu-title"
-      />
-      <van-cell
-        title="数据统计"
-        is-link
-        wx:if="{{role === 'owner'}}"
-        bind:click="onStats"
-        custom-class="menu-cell"
-        title-class="menu-title"
-      />
-      <van-cell
-        title="设置"
-        is-link
-        bind:click="onSettings"
-        custom-class="menu-cell menu-cell-last"
-        title-class="menu-title"
-      />
-    </van-cell-group>
-  </view>
-
-  <view class="bottom-safe"></view>
+    <!-- Bottom Safe Area -->
+    <view class="bottom-safe"></view>
+  </scroll-view>
 </view>

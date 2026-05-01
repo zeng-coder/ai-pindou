@@ -1,0 +1,46 @@
+{
+  "collectionName": "works",
+  "schema": {
+    "bsonType": "object",
+    "required": [],
+    "properties": {
+      "title": {
+        "bsonType": "string",
+        "label": "作品标题"
+      },
+      "desc": {
+        "bsonType": "string",
+        "label": "作品描述"
+      },
+      "cover": {
+        "bsonType": "string",
+        "label": "封面图"
+      },
+      "authorOpenid": {
+        "bsonType": "string",
+        "label": "作者openid"
+      },
+      "authorName": {
+        "bsonType": "string",
+        "label": "作者名称"
+      },
+      "likes": {
+        "bsonType": "int",
+        "label": "点赞数"
+      },
+      "views": {
+        "bsonType": "int",
+        "label": "浏览数"
+      },
+      "status": {
+        "bsonType": "string",
+        "label": "状态",
+        "description": "draft/published/removed"
+      },
+      "createTime": {
+        "bsonType": "timestamp",
+        "label": "创建时间"
+      }
+    }
+  }
+}

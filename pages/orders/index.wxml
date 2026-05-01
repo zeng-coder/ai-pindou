@@ -2,92 +2,116 @@
   <van-tabs active="{{active}}" bind:change="onChange" line-width="40" color="#E07A5F" sticky>
     <van-tab title="全部" name="0">
       <view class="order-list">
-        <view wx:for="{{orders}}" wx:key="id" class="order-card" bindtap="onOrderTap" data-id="{{item.id}}">
-          <view class="order-top">
-            <text class="order-id">订单 {{item.id}}</text>
-            <van-tag type="{{item.status === 'completed' ? 'success' : item.status === 'processing' ? 'primary' : 'warning'}}" size="small" round>{{item.statusText}}</van-tag>
-          </view>
-          <view class="order-body">
-            <view class="order-thumb">
-              <text class="thumb-letter">{{item.name.charAt(0)}}</text>
+        <view wx:if="{{loading}}" class="loading-state">
+          <van-loading color="#E07A5F" size="48rpx">加载中...</van-loading>
+        </view>
+        <view wx:elif="{{orders.length > 0}}">
+          <view wx:for="{{orders}}" wx:key="id" class="order-card" bindtap="onOrderTap" data-id="{{item.id}}">
+            <view class="order-top">
+              <text class="order-id">订单 {{item.orderId}}</text>
+              <van-tag type="{{item.status === 'completed' ? 'success' : item.status === 'processing' ? 'primary' : item.status === 'pending' ? 'warning' : 'default'}}" size="small" round>{{item.statusText}}</van-tag>
             </view>
-            <view class="order-info">
-              <text class="order-name">{{item.name}}</text>
-              <text class="order-time">{{item.time}}</text>
+            <view class="order-body">
+              <view class="order-thumb">
+                <image wx:if="{{item.cover}}" class="thumb-img" src="{{item.cover}}" mode="aspectFill" />
+                <text wx:else class="thumb-letter">{{item.name.charAt(0)}}</text>
+              </view>
+              <view class="order-info">
+                <text class="order-name">{{item.name}}</text>
+                <text class="order-time">{{item.time}}</text>
+              </view>
+              <text class="order-price">¥{{item.price}}</text>
             </view>
-            <text class="order-price">¥{{item.price}}</text>
           </view>
         </view>
-        <view class="empty-state" wx:if="{{orders.length === 0}}">
+        <view class="empty-state" wx:elif="{{!loading && orders.length === 0}}">
           <text class="empty-text">暂无订单</text>
         </view>
       </view>
     </van-tab>
     <van-tab title="待付款" name="1">
       <view class="order-list">
-        <view wx:for="{{orders}}" wx:key="id" class="order-card" bindtap="onOrderTap" data-id="{{item.id}}">
-          <view class="order-top">
-            <text class="order-id">订单 {{item.id}}</text>
-            <van-tag type="warning" size="small" round>{{item.statusText}}</van-tag>
-          </view>
-          <view class="order-body">
-            <view class="order-thumb">
-              <text class="thumb-letter">{{item.name.charAt(0)}}</text>
+        <view wx:if="{{loading}}" class="loading-state">
+          <van-loading color="#E07A5F" size="48rpx">加载中...</van-loading>
+        </view>
+        <view wx:elif="{{orders.length > 0}}">
+          <view wx:for="{{orders}}" wx:key="id" class="order-card" bindtap="onOrderTap" data-id="{{item.id}}">
+            <view class="order-top">
+              <text class="order-id">订单 {{item.orderId}}</text>
+              <van-tag type="warning" size="small" round>{{item.statusText}}</van-tag>
             </view>
-            <view class="order-info">
-              <text class="order-name">{{item.name}}</text>
-              <text class="order-time">{{item.time}}</text>
+            <view class="order-body">
+              <view class="order-thumb">
+                <image wx:if="{{item.cover}}" class="thumb-img" src="{{item.cover}}" mode="aspectFill" />
+                <text wx:else class="thumb-letter">{{item.name.charAt(0)}}</text>
+              </view>
+              <view class="order-info">
+                <text class="order-name">{{item.name}}</text>
+                <text class="order-time">{{item.time}}</text>
+              </view>
+              <text class="order-price">¥{{item.price}}</text>
             </view>
-            <text class="order-price">¥{{item.price}}</text>
           </view>
         </view>
-        <view class="empty-state" wx:if="{{orders.length === 0}}">
+        <view class="empty-state" wx:elif="{{!loading && orders.length === 0}}">
           <text class="empty-text">暂无待付款订单</text>
         </view>
       </view>
     </van-tab>
     <van-tab title="制作中" name="2">
       <view class="order-list">
-        <view wx:for="{{orders}}" wx:key="id" class="order-card" bindtap="onOrderTap" data-id="{{item.id}}">
-          <view class="order-top">
-            <text class="order-id">订单 {{item.id}}</text>
-            <van-tag type="primary" size="small" round>{{item.statusText}}</van-tag>
-          </view>
-          <view class="order-body">
-            <view class="order-thumb">
-              <text class="thumb-letter">{{item.name.charAt(0)}}</text>
+        <view wx:if="{{loading}}" class="loading-state">
+          <van-loading color="#E07A5F" size="48rpx">加载中...</van-loading>
+        </view>
+        <view wx:elif="{{orders.length > 0}}">
+          <view wx:for="{{orders}}" wx:key="id" class="order-card" bindtap="onOrderTap" data-id="{{item.id}}">
+            <view class="order-top">
+              <text class="order-id">订单 {{item.orderId}}</text>
+              <van-tag type="primary" size="small" round>{{item.statusText}}</van-tag>
             </view>
-            <view class="order-info">
-              <text class="order-name">{{item.name}}</text>
-              <text class="order-time">{{item.time}}</text>
+            <view class="order-body">
+              <view class="order-thumb">
+                <image wx:if="{{item.cover}}" class="thumb-img" src="{{item.cover}}" mode="aspectFill" />
+                <text wx:else class="thumb-letter">{{item.name.charAt(0)}}</text>
+              </view>
+              <view class="order-info">
+                <text class="order-name">{{item.name}}</text>
+                <text class="order-time">{{item.time}}</text>
+              </view>
+              <text class="order-price">¥{{item.price}}</text>
             </view>
-            <text class="order-price">¥{{item.price}}</text>
           </view>
         </view>
-        <view class="empty-state" wx:if="{{orders.length === 0}}">
+        <view class="empty-state" wx:elif="{{!loading && orders.length === 0}}">
           <text class="empty-text">暂无制作中订单</text>
         </view>
       </view>
     </van-tab>
     <van-tab title="已完成" name="3">
       <view class="order-list">
-        <view wx:for="{{orders}}" wx:key="id" class="order-card" bindtap="onOrderTap" data-id="{{item.id}}">
-          <view class="order-top">
-            <text class="order-id">订单 {{item.id}}</text>
-            <van-tag type="success" size="small" round>{{item.statusText}}</van-tag>
-          </view>
-          <view class="order-body">
-            <view class="order-thumb">
-              <text class="thumb-letter">{{item.name.charAt(0)}}</text>
+        <view wx:if="{{loading}}" class="loading-state">
+          <van-loading color="#E07A5F" size="48rpx">加载中...</van-loading>
+        </view>
+        <view wx:elif="{{orders.length > 0}}">
+          <view wx:for="{{orders}}" wx:key="id" class="order-card" bindtap="onOrderTap" data-id="{{item.id}}">
+            <view class="order-top">
+              <text class="order-id">订单 {{item.orderId}}</text>
+              <van-tag type="success" size="small" round>{{item.statusText}}</van-tag>
             </view>
-            <view class="order-info">
-              <text class="order-name">{{item.name}}</text>
-              <text class="order-time">{{item.time}}</text>
+            <view class="order-body">
+              <view class="order-thumb">
+                <image wx:if="{{item.cover}}" class="thumb-img" src="{{item.cover}}" mode="aspectFill" />
+                <text wx:else class="thumb-letter">{{item.name.charAt(0)}}</text>
+              </view>
+              <view class="order-info">
+                <text class="order-name">{{item.name}}</text>
+                <text class="order-time">{{item.time}}</text>
+              </view>
+              <text class="order-price">¥{{item.price}}</text>
             </view>
-            <text class="order-price">¥{{item.price}}</text>
           </view>
         </view>
-        <view class="empty-state" wx:if="{{orders.length === 0}}">
+        <view class="empty-state" wx:elif="{{!loading && orders.length === 0}}">
           <text class="empty-text">暂无已完成订单</text>
         </view>
       </view>

@@ -1,25 +1,245 @@
 <view class="page">
-  <!-- Profile Header -->
+  <!-- Profile Header Card -->
   <view class="profile-header">
-    <view class="avatar-ring">
-      <text class="avatar-letter">{{userInfo ? (userInfo.nickname ? userInfo.nickname.charAt(0) : '?') : '?'}}</text>
-    </view>
-    <view class="profile-info">
-      <text class="profile-name">{{userInfo ? userInfo.nickname : '未登录'}}</text>
-      <text class="profile-role" wx:if="{{role}}">{{role === 'owner' ? '老板' : role === 'staff' ? '员工' : '顾客'}}</text>
-      <van-button wx:if="{{!userInfo}}" type="primary" round size="small" custom-class="login-btn" bind:click="onLogin">立即登录</van-button>
+    <view class="profile-bg">
+      <view class="profile-content">
+        <view class="avatar-wrap" bindtap="{{userInfo ? 'onProfile' : 'onLogin'}}">
+          <view wx:if="{{userInfo && userInfo.avatarUrl}}" class="avatar-ring">
+            <image class="avatar-img" src="{{userInfo.avatarUrl}}" mode="aspectFill" />
+          </view>
+          <view wx:else class="avatar-placeholder">
+            <text class="avatar-letter">{{userInfo && userInfo.nickName ? userInfo.nickName[0] : '?'}}</text>
+          </view>
+        </view>
+        <view class="profile-info">
+          <view class="profile-name-row">
+            <text class="profile-name">{{userInfo && userInfo.nickName ? userInfo.nickName : '点击头像登录'}}</text>
+            <view class="role-badge role-{{role}}">
+              <text wx:if="{{role === 'owner'}}">商家</text>
+              <text wx:elif="{{role === 'staff'}}">员工</text>
+              <text wx:elif="{{role === 'admin'}}">管理员</text>
+              <text wx:else>顾客</text>
+            </view>
+          </view>
+          <text class="profile-desc" wx:if="{{!userInfo}}">登录后享受更多服务</text>
+          <text class="profile-phone" wx:if="{{userInfo && userInfo.phoneNumber}}">{{userInfo.phoneNumber}}</text>
+        </view>
+      </view>
     </view>
   </view>
 
-  <!-- Menu -->
-  <view class="menu-wrap">
-    <van-cell-group border="{{false}}" inset>
-      <van-cell title="联系客服" is-link bind:click="onContact" title-class="cell-title" />
-      <van-cell title="退出登录" wx:if="{{userInfo}}" bind:click="onLogout" title-class="cell-title cell-danger" />
-    </van-cell-group>
-  </view>
+  <!-- Scrollable Content -->
+  <scroll-view class="page-scroll" scroll-y enable-flex>
+    <!-- 老板/员工工作台入口 -->
+    <view class="workbench-section" wx:if="{{role === 'owner' || role === 'staff'}}">
+      <view class="workbench-card" bindtap="onWorkbench">
+        <view class="workbench-left">
+          <view class="workbench-icon">
+            <text>📋</text>
+          </view>
+          <view class="workbench-info">
+            <text class="workbench-title">工作台</text>
+            <text class="workbench-desc">{{role === 'owner' ? '管理订单和客户' : '处理工作任务'}}</text>
+          </view>
+        </view>
+        <view class="workbench-stats" wx:if="{{staffStats.totalOrders > 0}}">
+          <text class="stats-num">{{staffStats.totalOrders}}</text>
+          <text class="stats-label">订单</text>
+        </view>
+        <van-icon name="arrow" size="32rpx" color="#CCCCCC" />
+      </view>
+    </view>
 
-  <view class="app-info">
-    <text>拼豆 SaaS v1.0.0</text>
-  </view>
+    <!-- 顾客订单区域 -->
+    <view class="order-section" wx:if="{{role === 'customer' || !role}}">
+      <view class="order-header">
+        <text class="section-title">我的订单</text>
+        <view class="order-more" bindtap="onOrders">
+          <text>全部订单</text>
+          <van-icon name="arrow" size="22rpx" color="#8C8C8C" />
+        </view>
+      </view>
+      <view class="order-tabs">
+        <view class="order-tab" bindtap="onOrderTab" data-status="pending">
+          <view class="order-icon-wrap" style="background: #FFF3E0;">
+            <text class="order-icon">⏰</text>
+          </view>
+          <text class="order-label">待付款</text>
+          <view class="order-badge" wx:if="{{orderStats.pending > 0}}">
+            <text>{{orderStats.pending > 99 ? '99+' : orderStats.pending}}</text>
+          </view>
+        </view>
+        <view class="order-tab" bindtap="onOrderTab" data-status="shipped">
+          <view class="order-icon-wrap" style="background: #E3F2FD;">
+            <text class="order-icon">📦</text>
+          </view>
+          <text class="order-label">待发货</text>
+          <view class="order-badge" wx:if="{{orderStats.shipped > 0}}">
+            <text>{{orderStats.shipped > 99 ? '99+' : orderStats.shipped}}</text>
+          </view>
+        </view>
+        <view class="order-tab" bindtap="onOrderTab" data-status="received">
+          <view class="order-icon-wrap" style="background: #E8F5E9;">
+            <text class="order-icon">🚚</text>
+          </view>
+          <text class="order-label">待收货</text>
+          <view class="order-badge" wx:if="{{orderStats.received > 0}}">
+            <text>{{orderStats.received > 99 ? '99+' : orderStats.received}}</text>
+          </view>
+        </view>
+        <view class="order-tab" bindtap="onOrderTab" data-status="completed">
+          <view class="order-icon-wrap" style="background: #F3E5F5;">
+            <text class="order-icon">✅</text>
+          </view>
+          <text class="order-label">已完成</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- Feature Menu List -->
+    <view class="menu-section">
+      <!-- 顾客菜单 -->
+      <view class="menu-card" wx:if="{{!role || role === 'customer'}}">
+        <view class="menu-item" bindtap="onMyCollect">
+          <view class="menu-item-left">
+            <view class="menu-icon" style="background: linear-gradient(135deg, #FFE5E0 0%, #FFD4CC 100%);">
+              <text class="menu-emoji">❤️</text>
+            </view>
+            <text class="menu-title">我的收藏</text>
+          </view>
+          <view class="menu-item-right">
+            <text class="menu-count" wx:if="{{collectCount > 0}}">{{collectCount}}</text>
+            <van-icon name="arrow" size="28rpx" color="#CCCCCC" />
+          </view>
+        </view>
+        <view class="menu-divider"></view>
+        <view class="menu-item" bindtap="onHistory">
+          <view class="menu-item-left">
+            <view class="menu-icon" style="background: linear-gradient(135deg, #E8F5E9 0%, #C8E6C9 100%);">
+              <text class="menu-emoji">🕐</text>
+            </view>
+            <text class="menu-title">浏览历史</text>
+          </view>
+          <view class="menu-item-right">
+            <van-icon name="arrow" size="28rpx" color="#CCCCCC" />
+          </view>
+        </view>
+      </view>
+
+      <!-- 老板专属菜单 -->
+      <view class="menu-card" wx:if="{{role === 'owner'}}">
+        <view class="menu-card-title">
+          <text>商家管理</text>
+        </view>
+        <view class="menu-item" bindtap="onStaffManage">
+          <view class="menu-item-left">
+            <view class="menu-icon" style="background: linear-gradient(135deg, #E3F2FD 0%, #BBDEFB 100%);">
+              <text class="menu-emoji">👥</text>
+            </view>
+            <text class="menu-title">员工管理</text>
+          </view>
+          <view class="menu-item-right">
+            <van-icon name="arrow" size="28rpx" color="#CCCCCC" />
+          </view>
+        </view>
+        <view class="menu-divider"></view>
+        <view class="menu-item" bindtap="onStats">
+          <view class="menu-item-left">
+            <view class="menu-icon" style="background: linear-gradient(135deg, #FFF3E0 0%, #FFE0B2 100%);">
+              <text class="menu-emoji">📊</text>
+            </view>
+            <text class="menu-title">数据统计</text>
+          </view>
+          <view class="menu-item-right">
+            <van-icon name="arrow" size="28rpx" color="#CCCCCC" />
+          </view>
+        </view>
+        <view class="menu-divider"></view>
+        <view class="menu-item" bindtap="onStoreManage">
+          <view class="menu-item-left">
+            <view class="menu-icon" style="background: linear-gradient(135deg, #F3E5F5 0%, #E1BEE7 100%);">
+              <text class="menu-emoji">🏪</text>
+            </view>
+            <text class="menu-title">店铺设置</text>
+          </view>
+          <view class="menu-item-right">
+            <van-icon name="arrow" size="28rpx" color="#CCCCCC" />
+          </view>
+        </view>
+      </view>
+
+      <!-- 员工专属菜单 -->
+      <view class="menu-card" wx:if="{{role === 'staff'}}">
+        <view class="menu-card-title">
+          <text>工作管理</text>
+        </view>
+        <view class="menu-item" bindtap="onWorkbench">
+          <view class="menu-item-left">
+            <view class="menu-icon" style="background: linear-gradient(135deg, #E8F5E9 0%, #C8E6C9 100%);">
+              <text class="menu-emoji">📋</text>
+            </view>
+            <text class="menu-title">我的工作台</text>
+          </view>
+          <view class="menu-item-right">
+            <van-icon name="arrow" size="28rpx" color="#CCCCCC" />
+          </view>
+        </view>
+        <view class="menu-divider"></view>
+        <view class="menu-item" bindtap="onStats">
+          <view class="menu-item-left">
+            <view class="menu-icon" style="background: linear-gradient(135deg, #FFF3E0 0%, #FFE0B2 100%);">
+              <text class="menu-emoji">📊</text>
+            </view>
+            <text class="menu-title">我的业绩</text>
+          </view>
+          <view class="menu-item-right">
+            <van-icon name="arrow" size="28rpx" color="#CCCCCC" />
+          </view>
+        </view>
+      </view>
+
+      <!-- 通用菜单 -->
+      <view class="menu-card">
+        <view class="menu-item" bindtap="onContact">
+          <view class="menu-item-left">
+            <view class="menu-icon" style="background: linear-gradient(135deg, #E3F2FD 0%, #BBDEFB 100%);">
+              <text class="menu-emoji">💬</text>
+            </view>
+            <text class="menu-title">联系客服</text>
+          </view>
+          <view class="menu-item-right">
+            <van-icon name="arrow" size="28rpx" color="#CCCCCC" />
+          </view>
+        </view>
+        <view class="menu-divider"></view>
+        <view class="menu-item" bindtap="onSettings">
+          <view class="menu-item-left">
+            <view class="menu-icon" style="background: linear-gradient(135deg, #F5F0EC 0%, #E8E0DB 100%);">
+              <text class="menu-emoji">⚙️</text>
+            </view>
+            <text class="menu-title">设置</text>
+          </view>
+          <view class="menu-item-right">
+            <van-icon name="arrow" size="28rpx" color="#CCCCCC" />
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- Logout Button -->
+    <view class="logout-wrap" wx:if="{{userInfo}}">
+      <view class="logout-btn" bindtap="onLogout">
+        <van-icon name="close-circle-o" size="32rpx" color="#8C8C8C" />
+        <text>退出登录</text>
+      </view>
+    </view>
+
+    <!-- App Version -->
+    <view class="app-info">
+      <text>莫愁拼豆 v1.0.0</text>
+    </view>
+
+    <!-- Bottom Safe Area -->
+    <view class="bottom-safe"></view>
+  </scroll-view>
 </view>
